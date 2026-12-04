@@ -751,6 +751,18 @@ html[dir=ltr] .svc-btn svg{transform:scaleX(-1)}
 .site-footer .dev-credit{padding-top:6px!important}
 }
 </style>
+<style id="v67">
+.hero::before,.hero::after{display:none!important;animation:none!important;background:none!important}
+.hero h1,.hero p,.hero .badge,.hero .btn,.hero .btn-gold,.hero .btn-ghost{text-shadow:none!important}
+.hero .btn-gold,.hero .btn-ghost{box-shadow:0 8px 16px -12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.hero-logo{filter:drop-shadow(0 5px 8px rgba(0,0,0,.35))!important}
+.logo-wrap{position:relative;display:block;width:190px;max-width:62%;margin:0 auto 18px;transition:transform .28s ease-out;will-change:transform}
+@media(min-width:760px){.logo-wrap{width:200px}}
+.logo-wrap .hero-logo{position:relative;z-index:1;display:block;width:100%;height:auto;margin:0 auto}
+.logo-aura{position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1/1;z-index:0;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%) translate(var(--ax,0px),var(--ay,0px));background:radial-gradient(circle,rgba(243,217,143,.30) 0%,rgba(217,179,86,.13) 36%,rgba(217,179,86,0) 66%);animation:auraPulse 6s ease-in-out infinite;transition:transform .35s ease-out}
+@keyframes auraPulse{0%,100%{opacity:.5}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.logo-aura{animation:none;opacity:.7}}
+</style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -1991,6 +2003,26 @@ function isImgTarget(t){
 }
 document.addEventListener("contextmenu",function(e){ if(isImgTarget(e.target)) e.preventDefault(); });
 document.addEventListener("dragstart",function(e){ if(e.target&&e.target.tagName==="IMG") e.preventDefault(); });
+})();
+</script>
+
+<script>
+(function(){
+var img=document.querySelector(".hero-logo"); if(!img||(img.parentNode.classList&&img.parentNode.classList.contains("logo-wrap"))) return;
+var w=document.createElement("div"); w.className="logo-wrap";
+var a=document.createElement("div"); a.className="logo-aura"; a.setAttribute("aria-hidden","true");
+img.parentNode.insertBefore(w,img); w.appendChild(a); w.appendChild(img);
+var hero=document.querySelector(".hero");
+if(!hero||!window.matchMedia||!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+var raf=0;
+hero.addEventListener("pointermove",function(e){
+  var r=w.getBoundingClientRect();
+  var dx=(e.clientX-(r.left+r.width/2))/Math.max(300,innerWidth/2), dy=(e.clientY-(r.top+r.height/2))/Math.max(300,innerHeight/2);
+  dx=Math.max(-1,Math.min(1,dx)); dy=Math.max(-1,Math.min(1,dy));
+  if(raf) return;
+  raf=requestAnimationFrame(function(){ raf=0; w.style.transform="translate3d("+(dx*8).toFixed(1)+"px,"+(dy*6).toFixed(1)+"px,0)"; a.style.setProperty("--ax",(dx*28).toFixed(1)+"px"); a.style.setProperty("--ay",(dy*22).toFixed(1)+"px"); });
+},{passive:true});
+hero.addEventListener("pointerleave",function(){ w.style.transform=""; a.style.setProperty("--ax","0px"); a.style.setProperty("--ay","0px"); });
 })();
 </script>
 </body>
