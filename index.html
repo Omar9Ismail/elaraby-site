@@ -364,9 +364,10 @@ p{margin:0}
   background:linear-gradient(135deg,#e6c477,#c9a24e); color:#141c2b;
   box-shadow:0 16px 30px -14px rgba(201,162,78,.85);
 }
-.fab-interest-wrap{position:fixed; inset-inline-start:10px; top:96%; z-index:61; display:inline-flex; align-items:center; gap:6px; transform:translateY(-50%) translateX(160%); opacity:0; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s}
-.fab-interest-wrap.show{transform:translateY(-50%) translateX(0); opacity:1}
-.fab-interest-wrap.fab-off{transform:translateY(-50%) translateX(160%) !important; opacity:0 !important; pointer-events:none}
+.fab-interest-wrap{position:fixed; right:10px; bottom:16px; z-index:61; display:inline-flex; align-items:center; gap:6px; opacity:0; transition:opacity .3s; touch-action:none; -webkit-user-select:none; user-select:none; cursor:grab}
+.fab-interest-wrap.show{opacity:1}
+.fab-interest-wrap.dragging{transition:none; cursor:grabbing}
+.fab-interest-wrap.fab-off{opacity:0 !important; pointer-events:none}
 .fab-x{width:26px; height:26px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(11,28,46,.85); color:#fff; font-size:15px; line-height:1; display:grid; place-items:center; cursor:pointer; padding:0}
 .fab-interest-wrap.hidden{display:none}
 .fab-interest svg{width:15px;height:15px}
@@ -836,7 +837,7 @@ p{margin:0}
 </a>
 
 <div class="fab-interest-wrap" id="fabInterestWrap">
-  <a class="fab fab-interest" id="fabInterest" href="/register/" aria-label="سجل اهتمامك">
+  <a class="fab fab-interest" id="fabInterest" href="/register/" draggable="false" aria-label="سجل اهتمامك">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
     <span class="fab-t">سجل اهتمامك</span>
   </a>
@@ -1392,11 +1393,99 @@ document.getElementById("year").textContent = new Date().getFullYear();
 /* ---------- (هـ-2) الزر العائم "سجل اهتمامك" ---------- */
 (function fabInterest(){
   const wrap = document.getElementById("fabInterestWrap");
+  const pill = document.getElementById("fabInterest");
   const x = document.getElementById("fabX");
   if(!wrap) return;
+  const KEY = "elaraby_fab_pos_v1";
+  const EDGE = 10;
   /* ظاهر من أول ما الصفحة تفتح على الموبايل، من غير ما يستنى سكرول */
   wrap.classList.remove("hidden");
   wrap.classList.add("show");
+
+  function vw(){ return window.innerWidth; }
+  function vh(){ return window.innerHeight; }
+  function place(right, top){
+    wrap.style.left = "auto";
+    wrap.style.bottom = "auto";
+    wrap.style.right = Math.round(right) + "px";
+    wrap.style.top = Math.round(top) + "px";
+  }
+  function clampPos(right, top){
+    const r = wrap.getBoundingClientRect();
+    const w = r.width || 122, h = r.height || 36;
+    right = Math.max(8, Math.min(right, vw() - w - 8));
+    top = Math.max(8, Math.min(top, vh() - h - 8));
+    return [right, top];
+  }
+  function current(){
+    const r = wrap.getBoundingClientRect();
+    return [vw() - r.right, r.top];
+  }
+
+  /* آخر مكان اتسحب له، وإلا المكان الافتراضي: تحت على اليمين */
+  let saved = null;
+  try{ saved = JSON.parse(localStorage.getItem(KEY) || "null"); }catch(err){ saved = null; }
+  if(saved && typeof saved.right === "number" && typeof saved.top === "number"){
+    const c = clampPos(saved.right, saved.top);
+    place(c[0], c[1]);
+  }else{
+    wrap.style.left = "auto";
+    wrap.style.top = "auto";
+    wrap.style.right = EDGE + "px";
+    wrap.style.bottom = "16px";
+  }
+
+  let dragging = false, moved = 0, startX = 0, startY = 0, baseRight = 0, baseTop = 0, suppress = false;
+
+  wrap.addEventListener("pointerdown", function(e){
+    if(x && (e.target === x || x.contains(e.target))) return;
+    if(typeof e.button === "number" && e.button !== 0) return;
+    const c = current();
+    baseRight = c[0]; baseTop = c[1];
+    startX = e.clientX; startY = e.clientY; moved = 0; dragging = true;
+    wrap.classList.add("dragging");
+    try{ wrap.setPointerCapture(e.pointerId); }catch(err){}
+  });
+
+  wrap.addEventListener("pointermove", function(e){
+    if(!dragging) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
+    const c = clampPos(baseRight - dx, baseTop + dy);
+    place(c[0], c[1]);
+    if(moved > 6) e.preventDefault();
+  });
+
+  function finish(){
+    if(!dragging) return;
+    dragging = false;
+    wrap.classList.remove("dragging");
+    if(moved > 6){
+      const c = current();
+      const w = wrap.getBoundingClientRect().width;
+      const leftNow = vw() - c[0] - w;
+      const snapRight = (leftNow + w / 2 < vw() / 2) ? (vw() - w - EDGE) : EDGE;
+      const f = clampPos(snapRight, c[1]);
+      place(f[0], f[1]);
+      try{ localStorage.setItem(KEY, JSON.stringify({right: Math.round(f[0]), top: Math.round(f[1])})); }catch(err){}
+      suppress = true;
+      setTimeout(function(){ suppress = false; }, 450);
+    }
+  }
+  wrap.addEventListener("pointerup", finish);
+  wrap.addEventListener("pointercancel", finish);
+
+  /* السحب مش بيفتح اللينك، الضغطة بس هي اللي بتفتح */
+  pill.addEventListener("click", function(e){
+    if(suppress){ e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  window.addEventListener("resize", function(){
+    const c = current();
+    const f = clampPos(c[0], c[1]);
+    place(f[0], f[1]);
+  });
+
   /* زر الإغلاق بيخفيها في الصفحة الحالية بس، من غير أي تخزين */
   if(x) x.addEventListener("click", function(e){
     e.preventDefault(); e.stopPropagation();
