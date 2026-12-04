@@ -66,6 +66,25 @@ input:focus,textarea:focus,select:focus{outline:2px solid rgba(217,179,86,.55);b
 .bar{height:4px;background:rgba(11,28,46,.10);border-radius:99px;overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-2),var(--gold));transition:width .3s}
 .foot{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 34px}
+.tgroup{border-top:1px solid var(--line); padding-top:16px; margin-top:16px}
+.tgroup:first-child{border-top:0; padding-top:0; margin-top:0}
+.tgroup h3{font-size:15.5px; color:var(--ink); margin:0 0 3px}
+.tgroup .ghint{margin:0 0 14px; color:var(--muted); font-size:12.5px}
+.field{margin-bottom:16px}
+.field label{display:block; font-size:13px; font-weight:700; margin:0 0 6px; color:var(--ink)}
+.field small.fhint{display:block; margin-top:6px; color:var(--muted); font-size:12px; line-height:1.55}
+.btn-block{width:100%; margin-top:4px}
+.card{padding:16px 14px}
+.card h2{font-size:16.5px}
+@media(max-width:600px){
+  .wrap{padding:0 12px}
+  .card{margin:12px 0; border-radius:16px; padding:15px 13px}
+  .top{padding:12px 0}
+  .top b{font-size:15px}
+  .tgroup{padding-top:14px; margin-top:14px}
+  .field{margin-bottom:18px}
+  input[type=text],input[type=email],input[type=password],textarea,select{padding:12px 13px; font-size:16px}
+}
 .chipv{display:inline-block;background:rgba(217,179,86,.18);color:#7a5c12;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
 </style>
 </head>
@@ -111,9 +130,9 @@ input:focus,textarea:focus,select:focus{outline:2px solid rgba(217,179,86,.55);b
 
   <div class="card">
     <h2>نصوص الصفحة</h2>
-    <p class="hint">الكلام اللي بيظهر على الموقع. الخانات مكتوب فيها الكلام الحالي، عدّل اللي تحبه واضغط حفظ. أي خانة تسيبها زي ما هي مش هتتغير.</p>
+    <p class="hint">كل نص على الموقع في مكانه هنا، والخانات مكتوب فيها الكلام اللي بيظهر دلوقتي. عدّل اللي تحبه واضغط حفظ. أي خانة تسيبها زي ما هي مش هتتغير.</p>
     <div id="textsBox"></div>
-    <div style="margin-top:14px"><button class="btn btn-gold" type="button" id="saveTexts">حفظ النصوص</button></div>
+    <div style="margin-top:14px"><button class="btn btn-gold btn-block" type="button" id="saveTexts">حفظ النصوص</button></div>
     <div class="msg" id="textsMsg"></div>
   </div>
 
@@ -186,7 +205,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid rgba(217,179,86,.55);b
       <input type="password" id="pwNew" autocomplete="new-password" required minlength="6">
       <label for="pwNew2">تأكيد كلمة السر الجديدة</label>
       <input type="password" id="pwNew2" autocomplete="new-password" required minlength="6">
-      <button class="btn" id="pwBtn" type="submit">غيّر كلمة السر</button>
+      <button class="btn btn-gold btn-block" id="pwBtn" type="submit">غيّر كلمة السر</button>
       <div class="msg" id="pwMsg"></div>
     </form>
   </div>
@@ -342,61 +361,73 @@ async function enterApp(){
 }
 
 /* ================= نصوص الصفحة ================= */
+const TEXT_GROUPS = [
+  {k:"nav", t:"القائمة العلوية", h:"روابط شريط الموقع اللي فوق."},
+  {k:"hero", t:"أول الصفحة", h:"الكلام اللي الزائر بيشوفه أول ما يفتح الموقع."},
+  {k:"about", t:"من نحن", h:"تعريف الشركة اللي تحت أول الصفحة."},
+  {k:"services", t:"خدماتنا", h:"عنوان كل خدمة ووصفها."},
+  {k:"gallery", t:"شاليهات للبيع", h:"عنوان ووصف قسم الشاليهات."},
+  {k:"work", t:"سابقة الأعمال", h:"المناطق اللي بنعمل فيها."},
+  {k:"team", t:"فريقنا", h:"عنوان ووصف قسم الفريق."},
+  {k:"hours", t:"مواعيد العمل", h:"أيام ومواعيد العمل."},
+  {k:"contact", t:"التواصل", h:"أرقام التليفون والعنوان اللي بيظهروا في الفوتر."},
+  {k:"footer", t:"الفوتر", h:"اسم الشركة وروابط الفوتر وسطر الحقوق."},
+  {k:"fab", t:"الأزرار العائمة", h:"زر واتساب وزر «سجل اهتمامك»."}
+];
+
 const TEXT_FIELDS = [
-  {k: "nav_about", label: "القائمة العلوية — عن الشركة"},
-  {k: "nav_chalets", label: "القائمة العلوية — شاليهات للبيع"},
-  {k: "nav_services", label: "القائمة العلوية — خدماتنا"},
-  {k: "nav_work", label: "القائمة العلوية — سابقة الأعمال"},
-  {k: "nav_contact", label: "القائمة العلوية — تواصل"},
-  {k: "hero_kicker", label: "أول الصفحة — السطر الصغير"},
-  {k: "hero_lead", label: "أول الصفحة — النص التعريفي", multi: true},
-  {k: "cta_register", label: "أول الصفحة — زرار «سجّل رقمك»"},
-  {k: "cta_browse", label: "أول الصفحة — زرار «استعرض الشاليهات»"},
-  {k: "about_h2", label: "من احنا — العنوان"},
-  {k: "about_p1", label: "من احنا — الفقرة الأولى", multi: true},
-  {k: "about_p2", label: "من احنا — الفقرة التانية", multi: true},
-  {k: "svc1_t", label: "خدمة 1 — العنوان"},
-  {k: "svc1_p", label: "خدمة 1 — الوصف", multi: true},
-  {k: "svc2_t", label: "خدمة 2 — العنوان"},
-  {k: "svc2_p", label: "خدمة 2 — الوصف", multi: true},
-  {k: "svc3_t", label: "خدمة 3 — العنوان"},
-  {k: "svc3_p", label: "خدمة 3 — الوصف", multi: true},
-  {k: "svc4_t", label: "خدمة 4 — العنوان"},
-  {k: "svc4_p", label: "خدمة 4 — الوصف", multi: true},
-  {k: "gallery_h2", label: "شاليهات للبيع — العنوان"},
-  {k: "gallery_p", label: "شاليهات للبيع — الوصف", multi: true},
-  {k: "work_h2", label: "سابقة الأعمال — العنوان"},
-  {k: "work_p", label: "سابقة الأعمال — الوصف", multi: true},
-  {k: "area1_t", label: "منطقة 1 — الاسم"},
-  {k: "area1_p", label: "منطقة 1 — الوصف", multi: true},
-  {k: "area2_t", label: "منطقة 2 — الاسم"},
-  {k: "area2_p", label: "منطقة 2 — الوصف", multi: true},
-  {k: "area3_t", label: "منطقة 3 — الاسم"},
-  {k: "area3_p", label: "منطقة 3 — الوصف", multi: true},
-  {k: "area4_t", label: "منطقة 4 — الاسم"},
-  {k: "area4_p", label: "منطقة 4 — الوصف", multi: true},
-  {k: "team_h2", label: "فريقنا — العنوان"},
-  {k: "team_p", label: "فريقنا — الوصف", multi: true},
-  {k: "team_desc", label: "فريقنا — السطر تحت الفريق", multi: true},
-  {k: "hours_h2", label: "مواعيد العمل — العنوان"},
-  {k: "hours1_d", label: "المواعيد — أيام العمل"},
-  {k: "hours1_t", label: "المواعيد — وقت العمل"},
-  {k: "hours2_d", label: "المواعيد — يوم الأجازة"},
-  {k: "hours2_t", label: "المواعيد — نص الأجازة"},
-  {k: "c_whatsapp", label: "تواصل — رقم واتساب"},
-  {k: "c_phone1", label: "تواصل — تليفون 1"},
-  {k: "c_phone2", label: "تواصل — تليفون 2"},
-  {k: "c_address", label: "تواصل — العنوان"},
-  {k: "c_fab", label: "زرار واتساب العائم — الرقم"},
-  {k: "foot_brand", label: "الفوتر — اسم الشركة"},
-  {k: "foot_copy", label: "الفوتر — سطر الحقوق"},
-  {k: "fnav_about", label: "روابط الفوتر — عن الشركة"},
-  {k: "fnav_chalets", label: "روابط الفوتر — شاليهات للبيع"},
-  {k: "fnav_services", label: "روابط الفوتر — خدماتنا"},
-  {k: "fnav_work", label: "روابط الفوتر — سابقة الأعمال"},
-  {k: "fnav_contact", label: "روابط الفوتر — تواصل"},
-  {k: "fab_wa", label: "الأزرار العائمة — واتساب"},
-  {k: "fab_interest", label: "الأزرار العائمة — سجل اهتمامك"}
+  {g:'nav', k:'nav_about', label:"عن الشركة", hint:""},
+  {g:'nav', k:'nav_chalets', label:"شاليهات للبيع", hint:""},
+  {g:'nav', k:'nav_services', label:"خدماتنا", hint:""},
+  {g:'nav', k:'nav_work', label:"سابقة الأعمال", hint:""},
+  {g:'nav', k:'nav_contact', label:"تواصل", hint:""},
+  {g:'hero', k:'hero_kicker', label:"السطر الصغير", hint:"السطر الصغير اللي فوق العنوان الرئيسي."},
+  {g:'hero', k:'hero_lead', label:"النص التعريفي", hint:"الفقرة اللي تحت العنوان الرئيسي.", multi:true},
+  {g:'hero', k:'cta_register', label:"زر «سجّل رقمك»", hint:"نص الزر الذهبي."},
+  {g:'hero', k:'cta_browse', label:"زر «استعرض الشاليهات»", hint:"نص الزر الشفاف."},
+  {g:'about', k:'about_h2', label:"العنوان", hint:""},
+  {g:'about', k:'about_p1', label:"الفقرة الأولى", hint:"", multi:true},
+  {g:'about', k:'about_p2', label:"الفقرة التانية", hint:"", multi:true},
+  {g:'services', k:'svc1_t', label:"خدمة 1 — العنوان", hint:"إيجار شاليهات."},
+  {g:'services', k:'svc1_p', label:"خدمة 1 — الوصف", hint:"", multi:true},
+  {g:'services', k:'svc2_t', label:"خدمة 2 — العنوان", hint:"بيع وشراء وحدات."},
+  {g:'services', k:'svc2_p', label:"خدمة 2 — الوصف", hint:"", multi:true},
+  {g:'services', k:'svc3_t', label:"خدمة 3 — العنوان", hint:"تسويق عقاري."},
+  {g:'services', k:'svc3_p', label:"خدمة 3 — الوصف", hint:"", multi:true},
+  {g:'services', k:'svc4_t', label:"خدمة 4 — العنوان", hint:"تشطيبات وخدمات هندسية."},
+  {g:'services', k:'svc4_p', label:"خدمة 4 — الوصف", hint:"", multi:true},
+  {g:'gallery', k:'gallery_h2', label:"العنوان", hint:""},
+  {g:'gallery', k:'gallery_p', label:"الوصف", hint:"", multi:true},
+  {g:'work', k:'work_h2', label:"العنوان", hint:""},
+  {g:'work', k:'work_p', label:"الوصف", hint:"", multi:true},
+  {g:'work', k:'area1_t', label:"منطقة 1 — الاسم", hint:""},
+  {g:'work', k:'area1_p', label:"منطقة 1 — الوصف", hint:"", multi:true},
+  {g:'work', k:'area2_t', label:"منطقة 2 — الاسم", hint:""},
+  {g:'work', k:'area2_p', label:"منطقة 2 — الوصف", hint:"", multi:true},
+  {g:'work', k:'area3_t', label:"منطقة 3 — الاسم", hint:""},
+  {g:'work', k:'area3_p', label:"منطقة 3 — الوصف", hint:"", multi:true},
+  {g:'team', k:'team_h2', label:"العنوان", hint:""},
+  {g:'team', k:'team_p', label:"الوصف", hint:"", multi:true},
+  {g:'team', k:'team_desc', label:"السطر اللي تحت الفريق", hint:"", multi:true},
+  {g:'hours', k:'hours_h2', label:"العنوان", hint:""},
+  {g:'hours', k:'hours1_d', label:"أيام العمل", hint:"مثال: السبت – الخميس."},
+  {g:'hours', k:'hours1_t', label:"وقت العمل", hint:"مثال: من 12 ظهرًا حتى 8 مساءً."},
+  {g:'hours', k:'hours2_d', label:"يوم الأجازة", hint:""},
+  {g:'hours', k:'hours2_t', label:"نص الأجازة", hint:"مثال: أجازة."},
+  {g:'contact', k:'c_whatsapp', label:"رقم واتساب", hint:"بيظهر في الفوتر، وزر واتساب العائم بيفتح عليه."},
+  {g:'contact', k:'c_phone1', label:"تليفون 1", hint:""},
+  {g:'contact', k:'c_phone2', label:"تليفون 2", hint:""},
+  {g:'contact', k:'c_address', label:"العنوان", hint:"زي ما هو مكتوب في الفوتر."},
+  {g:'contact', k:'c_fab', label:"رقم زر واتساب العائم", hint:"أرقام بس، من غير مسافات أو علامات."},
+  {g:'footer', k:'foot_brand', label:"اسم الشركة", hint:""},
+  {g:'footer', k:'foot_copy', label:"سطر الحقوق", hint:"السطر الأخير في الفوتر."},
+  {g:'footer', k:'fnav_about', label:"رابط — عن الشركة", hint:""},
+  {g:'footer', k:'fnav_chalets', label:"رابط — شاليهات للبيع", hint:""},
+  {g:'footer', k:'fnav_services', label:"رابط — خدماتنا", hint:""},
+  {g:'footer', k:'fnav_work', label:"رابط — سابقة الأعمال", hint:""},
+  {g:'footer', k:'fnav_contact', label:"رابط — تواصل", hint:""},
+  {g:'fab', k:'fab_wa', label:"زر واتساب", hint:"نص الزر العائم."},
+  {g:'fab', k:'fab_interest', label:"زر «سجل اهتمامك»", hint:"نص الزر العائم."}
 ];
 
 /* النص الحالي على الموقع، عشان الخانة تفتح مكتوب فيها اللي الزائر شايفه */
@@ -459,14 +490,24 @@ const DEFAULT_TEXTS = {
 
 function renderTexts(){
   const box = $("textsBox");
-  box.innerHTML = TEXT_FIELDS.map(function(f){
-    const saved = state.texts[f.k];
-    const v = (typeof saved === "string" && saved.length) ? saved : (DEFAULT_TEXTS[f.k] || "");
-    const input = f.multi
-      ? '<textarea data-tk="' + f.k + '" rows="3">' + esc(v) + '</textarea>'
-      : '<input type="text" data-tk="' + f.k + '" value="' + esc(v) + '">';
-    return '<div style="margin-bottom:12px"><label>' + esc(f.label) + '</label>' + input + '</div>';
-  }).join("");
+  let html = "";
+  TEXT_GROUPS.forEach(function(g){
+    const fs = TEXT_FIELDS.filter(function(f){ return f.g === g.k; });
+    if(!fs.length) return;
+    html += '<div class="tgroup"><h3>' + esc(g.t) + '</h3>' + (g.h ? '<p class="ghint">' + esc(g.h) + '</p>' : '');
+    fs.forEach(function(f){
+      const saved = state.texts[f.k];
+      const v = (typeof saved === "string" && saved.length) ? saved : (DEFAULT_TEXTS[f.k] || "");
+      html += '<div class="field"><label for="f_' + f.k + '">' + esc(f.label) + '</label>';
+      html += f.multi
+        ? '<textarea id="f_' + f.k + '" data-tk="' + f.k + '" rows="3">' + esc(v) + '</textarea>'
+        : '<input type="text" id="f_' + f.k + '" data-tk="' + f.k + '" value="' + esc(v) + '">';
+      if(f.hint) html += '<small class="fhint">' + esc(f.hint) + '</small>';
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+  box.innerHTML = html;
 }
 
 $("textsBox").addEventListener("input", function(e){
