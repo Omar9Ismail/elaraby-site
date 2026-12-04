@@ -357,18 +357,17 @@ p{margin:0}
 }
 .fab svg{width:20px;height:20px}
 .fab.show{transform:none}
-@media(max-width:899px){
-  .fab{width:50px; height:50px; padding:0; justify-content:center; border-radius:50%; inset-inline-end:12px; bottom:12px; gap:0}
-  .fab .fab-t{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-  .fab svg{width:24px; height:24px}
-  .fab-interest{bottom:72px; width:46px; height:46px}
-  .fab-interest svg{width:20px; height:20px}
-}
 @media(min-width:900px){.fab{display:none}}
 .fab-interest{
-  bottom:70px; background:linear-gradient(135deg,#e6c477,#c9a24e); color:#141c2b;
+  position:static; transform:none; inset:auto;
+  background:linear-gradient(135deg,#e6c477,#c9a24e); color:#141c2b;
   box-shadow:0 16px 30px -14px rgba(201,162,78,.85);
 }
+.fab-interest-wrap{position:fixed; inset-inline-start:14px; bottom:14px; z-index:61; display:inline-flex; align-items:center; gap:8px; transform:translateY(160%); transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.fab-interest-wrap.show{transform:none}
+.fab-interest-wrap.fab-off{transform:translateY(220%) !important; opacity:0; pointer-events:none}
+.fab-x{width:26px; height:26px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(11,28,46,.85); color:#fff; font-size:15px; line-height:1; display:grid; place-items:center; cursor:pointer; padding:0}
+.fab-interest-wrap.hidden{display:none}
 .fab-interest svg{width:18px;height:18px}
 @media(min-width:900px){.fab-interest{display:none}}
 
@@ -835,10 +834,13 @@ p{margin:0}
   <span class="fab-t">واتساب</span>
 </a>
 
-<a class="fab fab-interest" id="fabInterest" href="/register/" aria-label="سجل اهتمامك">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-  <span class="fab-t">سجل اهتمامك</span>
-</a>
+<div class="fab-interest-wrap" id="fabInterestWrap">
+  <a class="fab fab-interest" id="fabInterest" href="/register/" aria-label="سجل اهتمامك">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+    <span class="fab-t">سجل اهتمامك</span>
+  </a>
+  <button type="button" class="fab-x" id="fabX" aria-label="إغلاق">&#215;</button>
+</div>
 
 <script>
 /* ============================================================================
@@ -956,11 +958,11 @@ function fsValue(v){
 }
 /* فريقنا */
 const TEAM_FALLBACK = [
-  {name: "ملك مجدي",  role: "سيلز", photo: "8-team-malak.jpg"},
-  {name: "ميادة فوزي", role: "سيلز", photo: "9-team-mayada.jpg"},
-  {name: "جرجس وجيه", role: "سيلز", photo: "10-team-girgis.jpg"},
-  {name: "روان محمد", role: "سيلز", photo: "11-team-rawan.jpg"},
-  {name: "أفنان أحمد", role: "سيلز", photo: "12-team-afnan.jpg"}
+  {name: "ملك مجدي",  role: "مسؤول مبيعات", photo: "8-team-malak.jpg"},
+  {name: "ميادة فوزي", role: "مسؤول مبيعات", photo: "9-team-mayada.jpg"},
+  {name: "جرجس وجيه", role: "مسؤول مبيعات", photo: "10-team-girgis.jpg"},
+  {name: "روان محمد", role: "مسؤول مبيعات", photo: "11-team-rawan.jpg"},
+  {name: "أفنان أحمد", role: "مسؤول مبيعات", photo: "12-team-afnan.jpg"}
 ];
 function renderTeam(team){
   const sec = document.getElementById("team"), track = document.getElementById("teamTrack");
@@ -1376,7 +1378,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 /* ---------- (هـ-3) إخفاء الأزرار العائمة فوق قسم الفريق ---------- */
 (function fabTeamGuard(){
   const zones = [document.getElementById("team"), document.getElementById("contact")].filter(Boolean);
-  const fabs = [document.getElementById("fab"), document.getElementById("fabInterest")].filter(Boolean);
+  const fabs = [document.getElementById("fab"), document.getElementById("fabInterestWrap")].filter(Boolean);
   if(!zones.length || !fabs.length || !("IntersectionObserver" in window)) return;
   const state = new Map();
   const io = new IntersectionObserver(function(entries){
@@ -1390,8 +1392,16 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 /* ---------- (هـ-2) الزر العائم "سجل اهتمامك" ---------- */
 (function fabInterest(){
-  const el = document.getElementById("fabInterest");
-  if(!el) return;
+  const wrap = document.getElementById("fabInterestWrap");
+  const x = document.getElementById("fabX");
+  if(!wrap) return;
+  if(sessionStorage.getItem("elaraby_fab_closed") === "1"){ wrap.classList.add("hidden"); return; }
+  if(x) x.addEventListener("click", function(e){
+    e.preventDefault(); e.stopPropagation();
+    wrap.classList.add("hidden");
+    try{ sessionStorage.setItem("elaraby_fab_closed","1"); }catch(err){}
+  });
+  const el = wrap;
   let shown = false;
   window.addEventListener("scroll", function(){
     const on = window.scrollY > 380;
