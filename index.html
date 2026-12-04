@@ -964,12 +964,9 @@ const PLACEHOLDER_TEAM = [
 function renderTeam(team){
   const sec = document.getElementById("team"), track = document.getElementById("teamTrack");
   if(!sec || !track) return;
-  let list = (team || []).filter(function(p){ return p && (p.name || p.photo); });
-  const usingPlaceholders = !list.length;
-  if(usingPlaceholders) list = PLACEHOLDER_TEAM;
+  const list = (team || []).filter(function(p){ return p && (p.name || p.photo); });
+  if(!list.length){ sec.hidden = true; track.innerHTML = ""; return; }
   sec.hidden = false;
-  const noteEl = document.getElementById("teamNote");
-  if(noteEl) noteEl.hidden = !usingPlaceholders;
   const waIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.55 3.75 1.5 5.28L2 22l5-1.62a9.8 9.8 0 0 0 5.04 1.38c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm0 17.9c-1.6 0-3.1-.44-4.38-1.2l-.31-.19-3.1 1 .95-3.02-.2-.32a7.98 7.98 0 0 1-1.24-4.3c0-4.42 3.6-8.02 8.02-8.02s8.02 3.6 8.02 8.02-3.6 8.03-8.02 8.03Z"/></svg>';
   function waNumber(v){
     let d = String(v || "").replace(/[^0-9]/g, "");
@@ -994,9 +991,6 @@ function renderTeam(team){
   track.innerHTML = one + one;
   track.style.animationDuration = Math.max(20, list.length * 7) + "s";
 }
-
-/* اعرض الفريق التجريبي فورًا، وبيانات Firestore تستبدله لما توصل */
-try { renderTeam([]); } catch(e) {}
 
 /* نصوص الصفحة اللي بتتعدل من صفحة الإدارة (Firestore: field texts) */
 function applyTexts(t){
