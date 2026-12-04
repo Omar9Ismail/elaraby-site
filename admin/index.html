@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة تحكم العربي للاستثمار العقاري</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1c2e'/%3E%3Cpath d='M12 32 32 15l20 17' fill='none' stroke='%23d9b356' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1c2e; --ink-2:#12293f; --gold:#d9b356; --gold-2:#f3d98f; --gold-3:#b8933c;
+  --cream:#f7f4ee; --paper:#fff; --text:#17232f; --muted:#63717f;
+  --line:rgba(11,28,46,.10); --ok:#1f7a4d; --bad:#b3261e;
+  --font:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:var(--cream);color:var(--text);line-height:1.7;font-size:15px}
+h1,h2,h3{margin:0;line-height:1.3;font-weight:800}
+button{font-family:var(--font)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.top{background:linear-gradient(135deg,#0b1c2e,#153450);color:#fff;padding:14px 0;border-bottom:3px solid var(--gold)}
+.top-in{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top b{font-size:16px}
+.top small{display:block;color:var(--gold-2);font-size:12px;font-weight:600}
+.top .sp{flex:1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 16px 40px -34px rgba(11,28,46,.5)}
+.card h2{font-size:17px;margin-bottom:4px}
+.card p.hint{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
+input[type=text],input[type=email],input[type=password],select{
+  width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font-family:var(--font);font-size:15px;background:#fff;color:var(--text)
+}
+input:focus,select:focus{outline:2px solid rgba(217,179,86,.55);border-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid transparent;font-weight:800;font-size:14.5px;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.99)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold) 55%,var(--gold-3));color:#1b1405}
+.btn-gold:hover{box-shadow:0 12px 24px -14px rgba(217,179,86,.9)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-line{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--gold)}
+.btn-sm{padding:7px 13px;font-size:13px}
+.btn-danger{background:#fff;border-color:rgba(179,38,30,.35);color:var(--bad)}
+.btn-danger:hover{background:rgba(179,38,30,.06)}
+.row{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:640px){.row.two{grid-template-columns:1fr 1fr}.row.three{grid-template-columns:2fr 1fr auto}}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:10px;background:#fbfaf7;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.item .grow{flex:1;min-width:0}
+.item b{font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item small{color:var(--muted);font-size:12.5px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumb{position:relative;width:86px;height:64px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#eee}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:2px;inset-inline-end:2px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(11,28,46,.78);color:#fff;font-size:13px;line-height:1;cursor:pointer}
+.msg{margin:12px 0 0;padding:10px 14px;border-radius:12px;font-size:13.5px;font-weight:700;display:none}
+.msg.show{display:block}
+.msg.ok{background:rgba(31,122,77,.10);color:var(--ok)}
+.msg.bad{background:rgba(179,38,30,.10);color:var(--bad)}
+.msg.info{background:rgba(217,179,86,.16);color:#7a5c12}
+.hide{display:none!important}
+.center{max-width:420px;margin:8vh auto}
+.bar{height:4px;background:rgba(11,28,46,.10);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-2),var(--gold));transition:width .3s}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0 34px}
+.chipv{display:inline-block;background:rgba(217,179,86,.18);color:#7a5c12;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap top-in">
+    <div>
+      <b>لوحة تحكم العربي للاستثمار العقاري</b>
+      <small>إدارة القرى والشاليهات اللي بتظهر على الموقع</small>
+    </div>
+    <span class="sp"></span>
+    <button class="btn btn-ghost btn-sm hide" id="signOut" type="button">خروج</button>
+  </div>
+</div>
+
+<!-- ============ تسجيل الدخول ============ -->
+<div class="wrap center" id="loginView">
+  <div class="card">
+    <h2>تسجيل الدخول</h2>
+    <p class="hint">الدخول للإدارة بس، بحساب الشركة.</p>
+    <form id="loginForm" autocomplete="on">
+      <label for="email">الإيميل</label>
+      <input type="email" id="email" name="email" autocomplete="username" required>
+      <label for="pass">الباسورد</label>
+      <input type="password" id="pass" name="password" autocomplete="current-password" required>
+      <div style="margin-top:16px"><button class="btn btn-gold" type="submit" id="loginBtn">دخول</button></div>
+    </form>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+</div>
+
+<!-- ============ اللوحة ============ -->
+<div class="wrap hide" id="appView">
+
+  <div class="card">
+    <h2>نصوص الصفحة</h2>
+    <p class="hint">الكلام اللي بيظهر في الصفحة الرئيسية. أي خانة تسيبها فاضية تفضل زي ما هي على الموقع.</p>
+    <div id="textsBox"></div>
+    <div style="margin-top:14px"><button class="btn btn-gold" type="button" id="saveTexts">حفظ النصوص</button></div>
+    <div class="msg" id="textsMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>القرى</h2>
+    <p class="hint">القرى اللي بتظهر في فلتر "شاليهات للبيع".</p>
+    <div class="row three">
+      <input type="text" id="villageName" placeholder="اسم القرية، مثال: العين السخنة">
+      <button class="btn btn-line" type="button" id="addVillage">إضافة قرية</button>
+    </div>
+    <ul class="list" id="villageList" style="margin-top:12px"></ul>
+  </div>
+
+  <div class="card">
+    <h2>إضافة شاليه</h2>
+    <p class="hint">اكتب الاسم، اختار القرية، وارفع الصور. الصور بتروح على Cloudinary والموقع بيقراها من هناك.</p>
+    <div class="row two">
+      <div>
+        <label for="cName">اسم الشاليه</label>
+        <input type="text" id="cName" placeholder="مثال: شاليه بإطلالة على البحر">
+      </div>
+      <div>
+        <label for="cVillage">القرية</label>
+        <select id="cVillage"></select>
+      </div>
+    </div>
+    <label for="cPhotos">صور الشاليه</label>
+    <input type="file" id="cPhotos" accept="image/jpeg,image/png,image/webp" multiple>
+    <div class="bar hide" id="upBar"><i></i></div>
+    <div class="thumbs" id="newThumbs"></div>
+    <div style="margin-top:14px"><button class="btn btn-gold" type="button" id="addChalet">إضافة الشاليه</button></div>
+    <div class="msg" id="chaletMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>الشاليهات على الموقع</h2>
+    <p class="hint">أي تعديل هنا بيتحفظ على طول، والموقع بيحدّث نفسه.</p>
+    <ul class="list" id="chaletList"></ul>
+    <div class="msg" id="listMsg"></div>
+  </div>
+
+  <div class="foot">العربي للاستثمار العقاري · صفحة الإدارة</div>
+</div>
+
+<script>
+/* ================= إعدادات ================= */
+const CFG = {
+  projectId: "elaraby-leads",
+  apiKey: "AIzaSyBx8B6XjQ6mMo3UR3bGVeRFh9ewohaQh-E",
+  docPath: "site/content",
+  cloudName: "nk6jihl8",
+  uploadPreset: "elaraby_unsigned"
+};
+const FS_BASE = "https://firestore.googleapis.com/v1/projects/" + CFG.projectId +
+                "/databases/(default)/documents/" + CFG.docPath;
+const AUTH_URL = "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + CFG.apiKey;
+
+let idToken = null;
+let state = { villages: [], chalets: [], texts: {} };
+let pendingPhotos = [];
+let busy = false;
+
+const $ = function(id){ return document.getElementById(id); };
+function show(el, text, kind){
+  el.textContent = text;
+  el.className = "msg show " + (kind || "info");
+}
+function hideMsg(el){ el.className = "msg"; }
+
+/* ================= تحويل Firestore <-> JSON ================= */
+function fsToJs(v){
+  if(!v) return null;
+  if(v.stringValue !== undefined) return v.stringValue;
+  if(v.integerValue !== undefined) return parseInt(v.integerValue, 10);
+  if(v.doubleValue !== undefined) return v.doubleValue;
+  if(v.booleanValue !== undefined) return v.booleanValue;
+  if(v.arrayValue !== undefined) return (v.arrayValue.values || []).map(fsToJs);
+  if(v.mapValue !== undefined) return fsFieldsToJs(v.mapValue.fields || {});
+  if(v.nullValue !== undefined) return null;
+  return null;
+}
+function fsFieldsToJs(fields){
+  const o = {};
+  Object.keys(fields || {}).forEach(function(k){ o[k] = fsToJs(fields[k]); });
+  return o;
+}
+function jsToFs(x){
+  if(x === null || x === undefined) return {nullValue: null};
+  if(typeof x === "string") return {stringValue: x};
+  if(typeof x === "number") return Number.isInteger(x) ? {integerValue: String(x)} : {doubleValue: x};
+  if(typeof x === "boolean") return {booleanValue: x};
+  if(Array.isArray(x)) return {arrayValue: {values: x.map(jsToFs)}};
+  return {mapValue: {fields: jsToFields(x)}};
+}
+function jsToFields(o){
+  const f = {};
+  Object.keys(o).forEach(function(k){ f[k] = jsToFs(o[k]); });
+  return f;
+}
+
+/* ================= قراءة المحتوى ================= */
+async function loadContent(){
+  const res = await fetch(FS_BASE + "?key=" + CFG.apiKey, {cache: "no-store"});
+  if(res.status === 404){ state = {villages: [], chalets: []}; return; }
+  if(!res.ok) throw new Error("قراءة البيانات فشلت (HTTP " + res.status + ")");
+  const doc = await res.json();
+  const f = fsFieldsToJs((doc && doc.fields) || {});
+  state.villages = Array.isArray(f.villages) ? f.villages.filter(Boolean) : [];
+  state.chalets = Array.isArray(f.chalets) ? f.chalets.filter(Boolean) : [];
+  state.texts = (f.texts && typeof f.texts === "object" && !Array.isArray(f.texts)) ? f.texts : {};
+}
+
+/* ================= حفظ المحتوى ================= */
+async function saveContent(){
+  if(!idToken) throw new Error("محتاج تسجيل دخول تاني");
+  const body = {fields: jsToFields({villages: state.villages, chalets: state.chalets, texts: state.texts})};
+  const mask = "updateMask.fieldPaths=villages&updateMask.fieldPaths=chalets&updateMask.fieldPaths=texts";
+  const res = await fetch(FS_BASE + "?" + mask, {
+    method: "PATCH",
+    headers: {"Content-Type": "application/json", "Authorization": "Bearer " + idToken},
+    body: JSON.stringify(body)
+  });
+  if(!res.ok){
+    let m = "HTTP " + res.status;
+    try { const j = await res.json(); if(j.error && j.error.message) m = j.error.message; } catch(e){}
+    throw new Error("الحفظ فشل: " + m);
+  }
+}
+
+/* ================= تسجيل الدخول ================= */
+$("loginForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const msg = $("loginMsg");
+  hideMsg(msg);
+  $("loginBtn").disabled = true;
+  try {
+    const res = await fetch(AUTH_URL, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({email: $("email").value.trim(), password: $("pass").value, returnSecureToken: true})
+    });
+    const data = await res.json();
+    if(!res.ok){
+      const code = (data && data.error && data.error.message) || ("HTTP " + res.status);
+      throw new Error(code === "EMAIL_NOT_FOUND" || code === "INVALID_PASSWORD" || code === "INVALID_LOGIN_CREDENTIALS"
+        ? "الإيميل أو الباسورد غلط" : code);
+    }
+    idToken = data.idToken;
+    sessionStorage.setItem("elaraby_admin_token", idToken);
+    sessionStorage.setItem("elaraby_admin_exp", String(Date.now() + (parseInt(data.expiresIn,10)||3600)*1000));
+    await enterApp();
+  } catch(err){
+    show(msg, err.message || "الدخول فشل", "bad");
+  } finally {
+    $("loginBtn").disabled = false;
+  }
+});
+
+$("signOut").addEventListener("click", function(){
+  idToken = null;
+  sessionStorage.removeItem("elaraby_admin_token");
+  sessionStorage.removeItem("elaraby_admin_exp");
+  $("appView").classList.add("hide");
+  $("signOut").classList.add("hide");
+  $("loginView").classList.remove("hide");
+});
+
+async function enterApp(){
+  $("loginView").classList.add("hide");
+  $("appView").classList.remove("hide");
+  $("signOut").classList.remove("hide");
+  try {
+    await loadContent();
+  } catch(err){
+    show($("listMsg"), err.message, "bad");
+  }
+  renderVillages();
+  renderChalets();
+  renderTexts();
+}
+
+/* ================= نصوص الصفحة ================= */
+const TEXT_FIELDS = [
+  {k: "about_h2",   label: "من احنا — العنوان"},
+  {k: "about_p1",   label: "من احنا — الفقرة الأولى", multi: true},
+  {k: "about_p2",   label: "من احنا — الفقرة التانية", multi: true},
+  {k: "svc1_t",     label: "خدمة 1 — العنوان"},
+  {k: "svc1_p",     label: "خدمة 1 — الوصف", multi: true},
+  {k: "svc2_t",     label: "خدمة 2 — العنوان"},
+  {k: "svc2_p",     label: "خدمة 2 — الوصف", multi: true},
+  {k: "svc3_t",     label: "خدمة 3 — العنوان"},
+  {k: "svc3_p",     label: "خدمة 3 — الوصف", multi: true},
+  {k: "work_h2",    label: "سابقة الأعمال — العنوان"},
+  {k: "work_p",     label: "سابقة الأعمال — الوصف", multi: true},
+  {k: "area1_t",    label: "منطقة 1 — الاسم"},
+  {k: "area1_p",    label: "منطقة 1 — الوصف", multi: true},
+  {k: "area2_t",    label: "منطقة 2 — الاسم"},
+  {k: "area2_p",    label: "منطقة 2 — الوصف", multi: true},
+  {k: "area3_t",    label: "منطقة 3 — الاسم"},
+  {k: "area3_p",    label: "منطقة 3 — الوصف", multi: true},
+  {k: "area4_t",    label: "منطقة 4 — الاسم"},
+  {k: "area4_p",    label: "منطقة 4 — الوصف", multi: true},
+  {k: "hours1_d",   label: "المواعيد — أيام العمل"},
+  {k: "hours1_t",   label: "المواعيد — وقت العمل"},
+  {k: "hours2_d",   label: "المواعيد — يوم الأجازة"},
+  {k: "hours2_t",   label: "المواعيد — نص الأجازة"},
+  {k: "c_whatsapp", label: "تواصل — رقم واتساب"},
+  {k: "c_phone1",   label: "تواصل — تليفون 1"},
+  {k: "c_phone2",   label: "تواصل — تليفون 2"},
+  {k: "c_address",  label: "تواصل — العنوان"},
+  {k: "c_fab",      label: "زرار واتساب العائم — الرقم"}
+];
+
+function renderTexts(){
+  const box = $("textsBox");
+  box.innerHTML = TEXT_FIELDS.map(function(f){
+    const v = state.texts[f.k] || "";
+    const input = f.multi
+      ? '<textarea data-tk="' + f.k + '" rows="3">' + esc(v) + '</textarea>'
+      : '<input type="text" data-tk="' + f.k + '" value="' + esc(v) + '">';
+    return '<div style="margin-bottom:12px"><label>' + esc(f.label) + '</label>' + input + '</div>';
+  }).join("");
+}
+
+$("textsBox").addEventListener("input", function(e){
+  const el = e.target.closest("[data-tk]");
+  if(!el) return;
+  state.texts[el.getAttribute("data-tk")] = el.value;
+});
+
+$("saveTexts").addEventListener("click", async function(){
+  const msg = $("textsMsg");
+  hideMsg(msg);
+  $("saveTexts").disabled = true;
+  try {
+    await saveContent();
+    show(msg, "تم حفظ النصوص", "ok");
+  } catch(err){
+    show(msg, err.message || "الحفظ فشل", "bad");
+  } finally {
+    $("saveTexts").disabled = false;
+  }
+});
+
+/* ================= القرى ================= */
+function renderVillages(){
+  const box = $("villageList");
+  if(!state.villages.length){
+    box.innerHTML = '<li class="item"><span class="grow"><small>مفيش قرى مضافة لحد الآن.</small></span></li>';
+  } else {
+    box.innerHTML = state.villages.map(function(v, i){
+      const n = state.chalets.filter(function(c){ return c.village === v; }).length;
+      return '<li class="item"><span class="grow"><b>' + esc(v) + '</b><small>' + n + ' شاليه</small></span>' +
+             '<button class="btn btn-danger btn-sm" data-del-village="' + i + '" type="button">حذف</button></li>';
+    }).join("");
+  }
+  const sel = $("cVillage");
+  const prev = sel.value;
+  sel.innerHTML = state.villages.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join("");
+  if(prev && state.villages.indexOf(prev) >= 0) sel.value = prev;
+}
+
+$("addVillage").addEventListener("click", async function(){
+  const name = $("villageName").value.trim();
+  if(!name) return;
+  if(state.villages.indexOf(name) >= 0){ show($("listMsg"), "القرية دي موجودة بالفعل", "info"); return; }
+  state.villages.push(name);
+  $("villageName").value = "";
+  try {
+    await saveContent();
+    renderVillages();
+    show($("listMsg"), "تمت إضافة القرية", "ok");
+  } catch(err){ show($("listMsg"), err.message, "bad"); }
+});
+
+$("villageList").addEventListener("click", async function(e){
+  const b = e.target.closest("[data-del-village]");
+  if(!b) return;
+  const i = parseInt(b.getAttribute("data-del-village"), 10);
+  const name = state.villages[i];
+  const used = state.chalets.filter(function(c){ return c.village === name; }).length;
+  if(used && !confirm("في " + used + " شاليه على القرية دي. تحذفها برضه؟")) return;
+  state.villages.splice(i, 1);
+  try {
+    await saveContent();
+    renderVillages(); renderChalets();
+    show($("listMsg"), "تم حذف القرية", "ok");
+  } catch(err){ show($("listMsg"), err.message, "bad"); }
+});
+
+/* ================= رفع الصور على Cloudinary ================= */
+async function uploadPhoto(file){
+  const fd = new FormData();
+  fd.append("file", file);
+  fd.append("upload_preset", CFG.uploadPreset);
+  const res = await fetch("https://api.cloudinary.com/v1_1/" + CFG.cloudName + "/image/upload", {
+    method: "POST", body: fd
+  });
+  const data = await res.json();
+  if(!res.ok || !data.secure_url){
+    throw new Error((data && data.error && data.error.message) || ("رفع الصورة فشل (HTTP " + res.status + ")"));
+  }
+  return data.secure_url;
+}
+
+$("cPhotos").addEventListener("change", async function(e){
+  const files = Array.prototype.slice.call(e.target.files || []);
+  if(!files.length) return;
+  const bar = $("upBar");
+  bar.classList.remove("hide");
+  bar.firstElementChild.style.width = "0%";
+  hideMsg($("chaletMsg"));
+  let done = 0;
+  for(const f of files){
+    try {
+      const url = await uploadPhoto(f);
+      pendingPhotos.push(url);
+      renderNewThumbs();
+    } catch(err){
+      show($("chaletMsg"), err.message, "bad");
+    }
+    done++;
+    bar.firstElementChild.style.width = Math.round(done / files.length * 100) + "%";
+  }
+  setTimeout(function(){ bar.classList.add("hide"); }, 600);
+  e.target.value = "";
+});
+
+function renderNewThumbs(){
+  $("newThumbs").innerHTML = pendingPhotos.map(function(u, i){
+    return '<div class="thumb"><img src="' + esc(u) + '" alt=""><button type="button" data-del-new="' + i + '" aria-label="حذف">&times;</button></div>';
+  }).join("");
+}
+$("newThumbs").addEventListener("click", function(e){
+  const b = e.target.closest("[data-del-new]");
+  if(!b) return;
+  pendingPhotos.splice(parseInt(b.getAttribute("data-del-new"), 10), 1);
+  renderNewThumbs();
+});
+
+/* ================= الشاليهات ================= */
+$("addChalet").addEventListener("click", async function(){
+  const msg = $("chaletMsg");
+  const name = $("cName").value.trim();
+  const village = $("cVillage").value;
+  if(!name){ show(msg, "اكتب اسم الشاليه الأول", "bad"); return; }
+  if(!village){ show(msg, "ضيف قرية الأول", "bad"); return; }
+  if(!pendingPhotos.length){ show(msg, "ارفع صورة واحدة على الأقل", "bad"); return; }
+  if(busy) return;
+  busy = true;
+  try {
+    state.chalets.push({name: name, village: village, photos: pendingPhotos.slice()});
+    await saveContent();
+    pendingPhotos = [];
+    renderNewThumbs();
+    $("cName").value = "";
+    renderChalets(); renderVillages();
+    show(msg, "تمت إضافة الشاليه", "ok");
+  } catch(err){
+    state.chalets.pop();
+    show(msg, err.message, "bad");
+  } finally { busy = false; }
+});
+
+function renderChalets(){
+  const box = $("chaletList");
+  if(!state.chalets.length){
+    box.innerHTML = '<li class="item"><span class="grow"><small>مفيش شاليهات مضافة لحد الآن.</small></span></li>';
+    return;
+  }
+  box.innerHTML = state.chalets.map(function(c, i){
+    const n = (c.photos || []).length;
+    return '<li class="item">' +
+      (c.photos && c.photos[0] ? '<img src="' + esc(c.photos[0]) + '" alt="" style="width:64px;height:48px;object-fit:cover;border-radius:8px">' : '') +
+      '<span class="grow"><b>' + esc(c.name || "شاليه") + '</b><small><span class="chipv">' + esc(c.village || "بدون قرية") + '</span> · ' + n + ' صورة</small></span>' +
+      '<button class="btn btn-danger btn-sm" data-del-chalet="' + i + '" type="button">حذف</button></li>';
+  }).join("");
+}
+
+$("chaletList").addEventListener("click", async function(e){
+  const b = e.target.closest("[data-del-chalet]");
+  if(!b) return;
+  const i = parseInt(b.getAttribute("data-del-chalet"), 10);
+  if(!confirm("تحذف الشاليه ده من الموقع؟")) return;
+  const removed = state.chalets.splice(i, 1)[0];
+  try {
+    await saveContent();
+    renderChalets(); renderVillages();
+    show($("listMsg"), "تم الحذف", "ok");
+  } catch(err){
+    state.chalets.splice(i, 0, removed);
+    show($("listMsg"), err.message, "bad");
+  }
+});
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+  });
+}
+
+/* ================= استرجاع الجلسة ================= */
+(function boot(){
+  const t = sessionStorage.getItem("elaraby_admin_token");
+  const exp = parseInt(sessionStorage.getItem("elaraby_admin_exp") || "0", 10);
+  if(t && Date.now() < exp - 30000){
+    idToken = t;
+    enterApp();
+  }
+})();
+</script>
+</body>
+</html>
