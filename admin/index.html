@@ -102,11 +102,34 @@ input:focus,select:focus{outline:2px solid rgba(217,179,86,.55);border-color:var
 <div class="wrap hide" id="appView">
 
   <div class="card">
+    <h2>طلبات الاهتمام</h2>
+    <p class="hint">الطلبات اللي بتيجي من فورم "سجل اهتمامك" على الموقع.</p>
+    <button class="btn btn-line" type="button" id="loadInterest">تحديث الطلبات</button>
+    <div class="msg" id="interestMsg"></div>
+    <ul class="list" id="interestList" style="margin-top:12px"></ul>
+  </div>
+
+  <div class="card">
     <h2>نصوص الصفحة</h2>
     <p class="hint">الكلام اللي بيظهر في الصفحة الرئيسية. أي خانة تسيبها فاضية تفضل زي ما هي على الموقع.</p>
     <div id="textsBox"></div>
     <div style="margin-top:14px"><button class="btn btn-gold" type="button" id="saveTexts">حفظ النصوص</button></div>
     <div class="msg" id="textsMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>فريقنا</h2>
+    <p class="hint">الأسماء والصور اللي بتظهر في قسم "فريقنا". الصور بتترفع على Cloudinary.</p>
+    <div class="row two">
+      <div><label for="tName">الاسم</label><input type="text" id="tName" placeholder="مثال: أحمد العربي"></div>
+      <div><label for="tRole">الدور</label><input type="text" id="tRole" placeholder="مثال: مدير المبيعات"></div>
+    </div>
+    <label for="tPhoto">الصورة</label>
+    <input type="file" id="tPhoto" accept="image/jpeg,image/png,image/webp">
+    <div class="thumbs" id="tThumb"></div>
+    <div style="margin-top:14px"><button class="btn btn-gold" type="button" id="addTeam">إضافة للفريق</button></div>
+    <div class="msg" id="teamMsg"></div>
+    <ul class="list" id="teamList" style="margin-top:12px"></ul>
   </div>
 
   <div class="card">
@@ -164,7 +187,7 @@ const FS_BASE = "https://firestore.googleapis.com/v1/projects/" + CFG.projectId 
 const AUTH_URL = "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + CFG.apiKey;
 
 let idToken = null;
-let state = { villages: [], chalets: [], texts: {} };
+let state = { villages: [], chalets: [], texts: {}, team: [] };
 let pendingPhotos = [];
 let busy = false;
 
@@ -216,13 +239,14 @@ async function loadContent(){
   state.villages = Array.isArray(f.villages) ? f.villages.filter(Boolean) : [];
   state.chalets = Array.isArray(f.chalets) ? f.chalets.filter(Boolean) : [];
   state.texts = (f.texts && typeof f.texts === "object" && !Array.isArray(f.texts)) ? f.texts : {};
+  state.team = Array.isArray(f.team) ? f.team.filter(Boolean) : [];
 }
 
 /* ================= حفظ المحتوى ================= */
 async function saveContent(){
   if(!idToken) throw new Error("محتاج تسجيل دخول تاني");
-  const body = {fields: jsToFields({villages: state.villages, chalets: state.chalets, texts: state.texts})};
-  const mask = "updateMask.fieldPaths=villages&updateMask.fieldPaths=chalets&updateMask.fieldPaths=texts";
+  const body = {fields: jsToFields({villages: state.villages, chalets: state.chalets, texts: state.texts, team: state.team})};
+  const mask = "updateMask.fieldPaths=villages&updateMask.fieldPaths=chalets&updateMask.fieldPaths=texts&updateMask.fieldPaths=team";
   const res = await fetch(FS_BASE + "?" + mask, {
     method: "PATCH",
     headers: {"Content-Type": "application/json", "Authorization": "Bearer " + idToken},
@@ -285,6 +309,8 @@ async function enterApp(){
   renderVillages();
   renderChalets();
   renderTexts();
+  renderTeamList();
+  loadInterest().catch(function(){});
 }
 
 /* ================= نصوص الصفحة ================= */
@@ -347,6 +373,143 @@ $("saveTexts").addEventListener("click", async function(){
     show(msg, err.message || "الحفظ فشل", "bad");
   } finally {
     $("saveTexts").disabled = false;
+  }
+});
+
+/* ================= فريقنا ================= */
+let teamPhoto = "";
+function renderTeamList(){
+  const box = $("teamList");
+  if(!state.team.length){
+    box.innerHTML = '<li class="item"><span class="grow"><small>مفيش حد في الفريق لحد الآن.</small></span></li>';
+    return;
+  }
+  box.innerHTML = state.team.map(function(p, i){
+    return '<li class="item">' +
+      (p.photo ? '<img src="' + esc(p.photo) + '" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:50%">' : '') +
+      '<span class="grow"><b>' + esc(p.name || "") + '</b><small>' + esc(p.role || "") + '</small></span>' +
+      '<button class="btn btn-danger btn-sm" data-del-team="' + i + '" type="button">حذف</button></li>';
+  }).join("");
+}
+
+$("tPhoto").addEventListener("change", async function(e){
+  const f = (e.target.files || [])[0];
+  if(!f) return;
+  hideMsg($("teamMsg"));
+  try {
+    teamPhoto = await uploadPhoto(f);
+    $("tThumb").innerHTML = '<div class="thumb"><img src="' + esc(teamPhoto) + '" alt=""></div>';
+  } catch(err){
+    show($("teamMsg"), err.message, "bad");
+  }
+  e.target.value = "";
+});
+
+$("addTeam").addEventListener("click", async function(){
+  const msg = $("teamMsg");
+  const name = $("tName").value.trim();
+  if(!name){ show(msg, "اكتب الاسم الأول", "bad"); return; }
+  if(!teamPhoto){ show(msg, "ارفع صورة الأول", "bad"); return; }
+  state.team.push({name: name, role: $("tRole").value.trim(), photo: teamPhoto});
+  try {
+    await saveContent();
+    $("tName").value = ""; $("tRole").value = ""; teamPhoto = ""; $("tThumb").innerHTML = "";
+    renderTeamList();
+    show(msg, "تمت الإضافة", "ok");
+  } catch(err){
+    state.team.pop();
+    show(msg, err.message, "bad");
+  }
+});
+
+$("teamList").addEventListener("click", async function(e){
+  const b = e.target.closest("[data-del-team]");
+  if(!b) return;
+  const i = parseInt(b.getAttribute("data-del-team"), 10);
+  if(!confirm("تحذف " + (state.team[i].name || "الشخص ده") + " من الفريق؟")) return;
+  const removed = state.team.splice(i, 1)[0];
+  try {
+    await saveContent();
+    renderTeamList();
+    show($("teamMsg"), "تم الحذف", "ok");
+  } catch(err){
+    state.team.splice(i, 0, removed);
+    show($("teamMsg"), err.message, "bad");
+  }
+});
+
+/* ================= طلبات الاهتمام ================= */
+const INTEREST_URL = "https://firestore.googleapis.com/v1/projects/" + CFG.projectId +
+                     "/databases/(default)/documents/interest";
+
+async function loadInterest(){
+  const msg = $("interestMsg");
+  const box = $("interestList");
+  hideMsg(msg);
+  if(!idToken){ show(msg, "محتاج تسجيل دخول", "bad"); return; }
+  $("loadInterest").disabled = true;
+  try {
+    const res = await fetch(INTEREST_URL + "?key=" + CFG.apiKey + "&pageSize=100", {
+      headers: {"Authorization": "Bearer " + idToken}
+    });
+    if(!res.ok) throw new Error("القراءة فشلت (HTTP " + res.status + ")");
+    const j = await res.json();
+    const docs = (j.documents || []).map(function(d){
+      const f = fsFieldsToJs(d.fields || {});
+      f._id = d.name.split("/").pop();
+      return f;
+    }).sort(function(a, b){ return (b.createdAt || 0) - (a.createdAt || 0); });
+    if(!docs.length){
+      box.innerHTML = '<li class="item"><span class="grow"><small>مفيش طلبات لحد الآن.</small></span></li>';
+    } else {
+      box.innerHTML = docs.map(function(d){
+        const phone = String(d.phone || "").replace(/[^0-9]/g, "");
+        const wa = phone ? '<a class="btn btn-line btn-sm" target="_blank" rel="noopener" href="https://wa.me/' + phone + '">واتساب</a>' : "";
+        return '<li class="item"><span class="grow"><b>' + esc((d.fname || "") + " " + (d.lname || "")) + '</b>' +
+          '<small>' + esc(d.phone || "") + ' · ' + esc(d.email || "") + ' · ' + esc(d.ptype || "") + '</small>' +
+          '<small>' + esc(d.method || "") + ' · ' + esc(d.time || "") + ' · ' + esc(d.status || "new") + '</small></span>' +
+          wa +
+          '<button class="btn btn-sm" data-mark="' + esc(d._id) + '" type="button">تم التواصل</button>' +
+          '<button class="btn btn-danger btn-sm" data-del-int="' + esc(d._id) + '" type="button">حذف</button></li>';
+      }).join("");
+    }
+  } catch(err){
+    show(msg, err.message, "bad");
+  } finally {
+    $("loadInterest").disabled = false;
+  }
+}
+
+$("loadInterest").addEventListener("click", loadInterest);
+
+$("interestList").addEventListener("click", async function(e){
+  const mark = e.target.closest("[data-mark]");
+  const del = e.target.closest("[data-del-int]");
+  if(mark){
+    const id = mark.getAttribute("data-mark");
+    try {
+      const r = await fetch(INTEREST_URL + "/" + id + "?updateMask.fieldPaths=status&key=" + CFG.apiKey, {
+        method: "PATCH",
+        headers: {"Content-Type": "application/json", "Authorization": "Bearer " + idToken},
+        body: JSON.stringify({fields: {status: {stringValue: "contacted"}}})
+      });
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      show($("interestMsg"), "اتعلم كتم التواصل", "ok");
+      loadInterest();
+    } catch(err){ show($("interestMsg"), err.message, "bad"); }
+    return;
+  }
+  if(del){
+    const id = del.getAttribute("data-del-int");
+    if(!confirm("تحذف الطلب ده نهائي؟")) return;
+    try {
+      const r = await fetch(INTEREST_URL + "/" + id + "?key=" + CFG.apiKey, {
+        method: "DELETE", headers: {"Authorization": "Bearer " + idToken}
+      });
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      show($("interestMsg"), "تم الحذف", "ok");
+      loadInterest();
+    } catch(err){ show($("interestMsg"), err.message, "bad"); }
   }
 });
 
