@@ -30,10 +30,10 @@ button{font-family:var(--font)}
 .card h2{font-size:17px;margin-bottom:4px}
 .card p.hint{margin:0 0 14px;color:var(--muted);font-size:13.5px}
 label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
-input[type=text],input[type=email],input[type=password],select{
+input[type=text],input[type=email],input[type=password],textarea,select{
   width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font-family:var(--font);font-size:15px;background:#fff;color:var(--text)
 }
-input:focus,select:focus{outline:2px solid rgba(217,179,86,.55);border-color:var(--gold)}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(217,179,86,.55);border-color:var(--gold)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid transparent;font-weight:800;font-size:14.5px;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:active{transform:scale(.99)}
 .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold) 55%,var(--gold-3));color:#1b1405}
@@ -111,7 +111,7 @@ input:focus,select:focus{outline:2px solid rgba(217,179,86,.55);border-color:var
 
   <div class="card">
     <h2>نصوص الصفحة</h2>
-    <p class="hint">الكلام اللي بيظهر في الصفحة الرئيسية. أي خانة تسيبها فاضية تفضل زي ما هي على الموقع.</p>
+    <p class="hint">الكلام اللي بيظهر على الموقع. الخانات مكتوب فيها الكلام الحالي، عدّل اللي تحبه واضغط حفظ. أي خانة تسيبها زي ما هي مش هتتغير.</p>
     <div id="textsBox"></div>
     <div style="margin-top:14px"><button class="btn btn-gold" type="button" id="saveTexts">حفظ النصوص</button></div>
     <div class="msg" id="textsMsg"></div>
@@ -174,6 +174,23 @@ input:focus,select:focus{outline:2px solid rgba(217,179,86,.55);border-color:var
     <div class="msg" id="listMsg"></div>
   </div>
 
+  <div class="card">
+    <h2>تغيير كلمة السر</h2>
+    <p class="hint">اكتب كلمة السر الحالية، وبعدين الجديدة مرتين. التغيير بيحصل على حساب الإدارة بتاع الموقع بس.</p>
+    <form id="pwForm" autocomplete="off">
+      <label for="pwEmail">الإيميل</label>
+      <input type="email" id="pwEmail" autocomplete="username" required>
+      <label for="pwCur">كلمة السر الحالية</label>
+      <input type="password" id="pwCur" autocomplete="current-password" required>
+      <label for="pwNew">كلمة السر الجديدة</label>
+      <input type="password" id="pwNew" autocomplete="new-password" required minlength="6">
+      <label for="pwNew2">تأكيد كلمة السر الجديدة</label>
+      <input type="password" id="pwNew2" autocomplete="new-password" required minlength="6">
+      <button class="btn" id="pwBtn" type="submit">غيّر كلمة السر</button>
+      <div class="msg" id="pwMsg"></div>
+    </form>
+  </div>
+
   <div class="foot">العربي للاستثمار العقاري · صفحة الإدارة</div>
 </div>
 
@@ -191,6 +208,7 @@ const FS_BASE = "https://firestore.googleapis.com/v1/projects/" + CFG.projectId 
 const AUTH_URL = "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + CFG.apiKey;
 
 let idToken = null;
+let currentEmail = "";
 let state = { villages: [], chalets: [], texts: {}, team: [] };
 let pendingPhotos = [];
 let busy = false;
@@ -282,6 +300,8 @@ $("loginForm").addEventListener("submit", async function(e){
         ? "الإيميل أو الباسورد غلط" : code);
     }
     idToken = data.idToken;
+    currentEmail = $("email").value.trim();
+    sessionStorage.setItem("elaraby_admin_email", currentEmail);
     sessionStorage.setItem("elaraby_admin_token", idToken);
     sessionStorage.setItem("elaraby_admin_exp", String(Date.now() + (parseInt(data.expiresIn,10)||3600)*1000));
     await enterApp();
@@ -296,12 +316,16 @@ $("signOut").addEventListener("click", function(){
   idToken = null;
   sessionStorage.removeItem("elaraby_admin_token");
   sessionStorage.removeItem("elaraby_admin_exp");
+  sessionStorage.removeItem("elaraby_admin_email");
   $("appView").classList.add("hide");
   $("signOut").classList.add("hide");
   $("loginView").classList.remove("hide");
 });
 
 async function enterApp(){
+  if($("pwEmail") && !$("pwEmail").value){
+    $("pwEmail").value = currentEmail || $("email").value.trim() || "";
+  }
   $("loginView").classList.add("hide");
   $("appView").classList.remove("hide");
   $("signOut").classList.remove("hide");
@@ -319,40 +343,121 @@ async function enterApp(){
 
 /* ================= نصوص الصفحة ================= */
 const TEXT_FIELDS = [
-  {k: "about_h2",   label: "من احنا — العنوان"},
-  {k: "about_p1",   label: "من احنا — الفقرة الأولى", multi: true},
-  {k: "about_p2",   label: "من احنا — الفقرة التانية", multi: true},
-  {k: "svc1_t",     label: "خدمة 1 — العنوان"},
-  {k: "svc1_p",     label: "خدمة 1 — الوصف", multi: true},
-  {k: "svc2_t",     label: "خدمة 2 — العنوان"},
-  {k: "svc2_p",     label: "خدمة 2 — الوصف", multi: true},
-  {k: "svc3_t",     label: "خدمة 3 — العنوان"},
-  {k: "svc3_p",     label: "خدمة 3 — الوصف", multi: true},
-  {k: "work_h2",    label: "سابقة الأعمال — العنوان"},
-  {k: "work_p",     label: "سابقة الأعمال — الوصف", multi: true},
-  {k: "area1_t",    label: "منطقة 1 — الاسم"},
-  {k: "area1_p",    label: "منطقة 1 — الوصف", multi: true},
-  {k: "area2_t",    label: "منطقة 2 — الاسم"},
-  {k: "area2_p",    label: "منطقة 2 — الوصف", multi: true},
-  {k: "area3_t",    label: "منطقة 3 — الاسم"},
-  {k: "area3_p",    label: "منطقة 3 — الوصف", multi: true},
-  {k: "area4_t",    label: "منطقة 4 — الاسم"},
-  {k: "area4_p",    label: "منطقة 4 — الوصف", multi: true},
-  {k: "hours1_d",   label: "المواعيد — أيام العمل"},
-  {k: "hours1_t",   label: "المواعيد — وقت العمل"},
-  {k: "hours2_d",   label: "المواعيد — يوم الأجازة"},
-  {k: "hours2_t",   label: "المواعيد — نص الأجازة"},
+  {k: "nav_about", label: "القائمة العلوية — عن الشركة"},
+  {k: "nav_chalets", label: "القائمة العلوية — شاليهات للبيع"},
+  {k: "nav_services", label: "القائمة العلوية — خدماتنا"},
+  {k: "nav_work", label: "القائمة العلوية — سابقة الأعمال"},
+  {k: "nav_contact", label: "القائمة العلوية — تواصل"},
+  {k: "hero_kicker", label: "أول الصفحة — السطر الصغير"},
+  {k: "hero_lead", label: "أول الصفحة — النص التعريفي", multi: true},
+  {k: "cta_register", label: "أول الصفحة — زرار «سجّل رقمك»"},
+  {k: "cta_browse", label: "أول الصفحة — زرار «استعرض الشاليهات»"},
+  {k: "about_h2", label: "من احنا — العنوان"},
+  {k: "about_p1", label: "من احنا — الفقرة الأولى", multi: true},
+  {k: "about_p2", label: "من احنا — الفقرة التانية", multi: true},
+  {k: "svc1_t", label: "خدمة 1 — العنوان"},
+  {k: "svc1_p", label: "خدمة 1 — الوصف", multi: true},
+  {k: "svc2_t", label: "خدمة 2 — العنوان"},
+  {k: "svc2_p", label: "خدمة 2 — الوصف", multi: true},
+  {k: "svc3_t", label: "خدمة 3 — العنوان"},
+  {k: "svc3_p", label: "خدمة 3 — الوصف", multi: true},
+  {k: "gallery_h2", label: "شاليهات للبيع — العنوان"},
+  {k: "gallery_p", label: "شاليهات للبيع — الوصف", multi: true},
+  {k: "work_h2", label: "سابقة الأعمال — العنوان"},
+  {k: "work_p", label: "سابقة الأعمال — الوصف", multi: true},
+  {k: "area1_t", label: "منطقة 1 — الاسم"},
+  {k: "area1_p", label: "منطقة 1 — الوصف", multi: true},
+  {k: "area2_t", label: "منطقة 2 — الاسم"},
+  {k: "area2_p", label: "منطقة 2 — الوصف", multi: true},
+  {k: "area3_t", label: "منطقة 3 — الاسم"},
+  {k: "area3_p", label: "منطقة 3 — الوصف", multi: true},
+  {k: "area4_t", label: "منطقة 4 — الاسم"},
+  {k: "area4_p", label: "منطقة 4 — الوصف", multi: true},
+  {k: "team_h2", label: "فريقنا — العنوان"},
+  {k: "team_p", label: "فريقنا — الوصف", multi: true},
+  {k: "team_desc", label: "فريقنا — السطر تحت الفريق", multi: true},
+  {k: "hours_h2", label: "مواعيد العمل — العنوان"},
+  {k: "hours1_d", label: "المواعيد — أيام العمل"},
+  {k: "hours1_t", label: "المواعيد — وقت العمل"},
+  {k: "hours2_d", label: "المواعيد — يوم الأجازة"},
+  {k: "hours2_t", label: "المواعيد — نص الأجازة"},
   {k: "c_whatsapp", label: "تواصل — رقم واتساب"},
-  {k: "c_phone1",   label: "تواصل — تليفون 1"},
-  {k: "c_phone2",   label: "تواصل — تليفون 2"},
-  {k: "c_address",  label: "تواصل — العنوان"},
-  {k: "c_fab",      label: "زرار واتساب العائم — الرقم"}
+  {k: "c_phone1", label: "تواصل — تليفون 1"},
+  {k: "c_phone2", label: "تواصل — تليفون 2"},
+  {k: "c_address", label: "تواصل — العنوان"},
+  {k: "c_fab", label: "زرار واتساب العائم — الرقم"},
+  {k: "foot_brand", label: "الفوتر — اسم الشركة"},
+  {k: "foot_copy", label: "الفوتر — سطر الحقوق"},
+  {k: "fnav_about", label: "روابط الفوتر — عن الشركة"},
+  {k: "fnav_chalets", label: "روابط الفوتر — شاليهات للبيع"},
+  {k: "fnav_services", label: "روابط الفوتر — خدماتنا"},
+  {k: "fnav_work", label: "روابط الفوتر — سابقة الأعمال"},
+  {k: "fnav_contact", label: "روابط الفوتر — تواصل"},
+  {k: "fab_wa", label: "الأزرار العائمة — واتساب"},
+  {k: "fab_interest", label: "الأزرار العائمة — سجل اهتمامك"}
 ];
+
+/* النص الحالي على الموقع، عشان الخانة تفتح مكتوب فيها اللي الزائر شايفه */
+const DEFAULT_TEXTS = {
+ "nav_about": "عن الشركة",
+ "nav_chalets": "شاليهات للبيع",
+ "nav_services": "خدماتنا",
+ "nav_work": "سابقة الأعمال",
+ "nav_contact": "تواصل",
+ "hero_kicker": "التسويق العقاري والسياحي",
+ "hero_lead": "إيجار شاليهات في القرى السياحية، وبيع وشراء وحدات في السخنة والسويس والقاهرة. من أول المعاينة حتى التسليم، تتعامل مع فريق واحد.",
+ "cta_register": "سجّل رقمك",
+ "cta_browse": "استعرض الشاليهات",
+ "about_h2": "من نحن",
+ "about_p1": "شركة العربي للاستثمار العقاري شركة مصرية تأسست عام 2009، وتعمل في التسويق العقاري والسياحي: إيجار شاليهات في القرى السياحية يوميًا وأسبوعيًا وشهريًا حسب المتاح، وبيع وشراء وحدات في السخنة والسويس والقاهرة، ومعظم أعمالنا في الري سيل.",
+ "about_p2": "يصل إلينا عملاؤنا من مجموعات العقارات على فيسبوك ومن الطلبات المباشرة، ونسير مع العميل خطوة بخطوة من أول استفسار حتى التعاقد أو الاستلام.",
+ "svc1_t": "إيجار شاليهات في القرى السياحية",
+ "svc1_p": "إيجار يومي وأسبوعي، وشهري حسب المتاح. نساعدك في اختيار القرية والشاليه المناسب لعدد الأفراد والميزانية، ونجهّز إجراءات تصريح دخول الضيوف قبل الموعد.",
+ "svc2_t": "بيع وشراء وحدات",
+ "svc2_p": "بيع وشراء شاليهات ووحدات في السخنة والسويس والقاهرة، ومعظم أعمالنا في الري سيل. نعرض الوحدة بمواصفاتها، ونرافقك في المعاينة والتفاوض حتى التعاقد.",
+ "svc3_t": "تسويق عقاري",
+ "svc3_p": "نسوّق وحدات أصحابها ومشاريع المطورين إلى عملاء يبحثون عن الشراء أو الإيجار، ونعرض المشروع بمواصفاته وخطة السداد.",
+ "gallery_h2": "صور من وحداتنا",
+ "gallery_p": "للاستفسار عن أي وحدة، تواصل معنا على واتساب.",
+ "work_h2": "المناطق التي نعمل فيها",
+ "work_p": "يتركّز عملنا في الساحل والمدن المحيطة، وهي المناطق التي نعرفها جيدًا.",
+ "area1_t": "العين السخنة",
+ "area1_p": "إيجار شاليهات في القرى السياحية، وبيع وشراء شاليهات (ري سيل).",
+ "area2_t": "السويس",
+ "area2_p": "بيع وشراء وحدات سكنية، ومتابعة إجراءات البيع والشراء.",
+ "area3_t": "القاهرة",
+ "area3_p": "بيع وشراء وحدات، وعرض الوحدات على عملاء يبحثون عن سكن أو استثمار.",
+ "area4_t": "",
+ "area4_p": "",
+ "team_h2": "تعرّف على فريق المبيعات",
+ "team_p": "فريق مبيعات متكامل يتابع معك خطوة بخطوة: يشرح تفاصيل الوحدة، ويرتب المعاينة، ويواكب إجراءات التعاقد حتى التسليم.",
+ "team_desc": "كل عضو في الفريق مسؤول عن متابعة طلبك من أول استفسار حتى إتمام الإجراء، ويمكنك التواصل معه مباشرة على رقم المكتب أو عبر واتساب.",
+ "hours_h2": "متى تجدنا",
+ "hours1_d": "السبت – الخميس",
+ "hours1_t": "من 12 ظهرًا حتى 8 مساءً",
+ "hours2_d": "الجمعة",
+ "hours2_t": "أجازة",
+ "c_whatsapp": "0106 406 4045",
+ "c_phone1": "0106 406 4045",
+ "c_phone2": "0101 500 1100",
+ "c_address": "الملاحة الجديدة، السويس، شارع النصر للملابس",
+ "c_fab": "201064064045",
+ "foot_brand": "العربي للاستثمار العقاري",
+ "foot_copy": "العربي للاستثمار العقاري. جميع الحقوق محفوظة.",
+ "fnav_about": "عن الشركة",
+ "fnav_chalets": "شاليهات للبيع",
+ "fnav_services": "خدماتنا",
+ "fnav_work": "سابقة الأعمال",
+ "fnav_contact": "تواصل",
+ "fab_wa": "واتساب",
+ "fab_interest": "سجل اهتمامك"
+};
 
 function renderTexts(){
   const box = $("textsBox");
   box.innerHTML = TEXT_FIELDS.map(function(f){
-    const v = state.texts[f.k] || "";
+    const saved = state.texts[f.k];
+    const v = (typeof saved === "string" && saved.length) ? saved : (DEFAULT_TEXTS[f.k] || "");
     const input = f.multi
       ? '<textarea data-tk="' + f.k + '" rows="3">' + esc(v) + '</textarea>'
       : '<input type="text" data-tk="' + f.k + '" value="' + esc(v) + '">';
@@ -678,12 +783,58 @@ function esc(s){
   });
 }
 
+/* ================= تغيير كلمة السر ================= */
+$("pwForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const msg = $("pwMsg"); hideMsg(msg);
+  const mail = $("pwEmail").value.trim();
+  const cur = $("pwCur").value;
+  const np = $("pwNew").value;
+  const np2 = $("pwNew2").value;
+  if(!mail) return show(msg, "اكتب الإيميل", "bad");
+  if(np.length < 6) return show(msg, "كلمة السر الجديدة لازم 6 حروف أو أرقام على الأقل", "bad");
+  if(np !== np2) return show(msg, "كلمة السر الجديدة وتأكيدها مش زي بعض", "bad");
+  if(np === cur) return show(msg, "كلمة السر الجديدة زي القديمة، اختار واحدة تانية", "bad");
+  $("pwBtn").disabled = true;
+  try {
+    const r1 = await fetch(AUTH_URL, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({email: mail, password: cur, returnSecureToken: true})
+    });
+    const d1 = await r1.json();
+    if(!r1.ok) throw new Error("كلمة السر الحالية غلط");
+    const r2 = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:update?key=" + CFG.apiKey, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({idToken: d1.idToken, password: np, returnSecureToken: true})
+    });
+    const d2 = await r2.json();
+    if(!r2.ok){
+      const c = (d2 && d2.error && d2.error.message) || ("HTTP " + r2.status);
+      throw new Error(c.indexOf("WEAK_PASSWORD") === 0 ? "كلمة السر الجديدة ضعيفة، خليها 6 حروف أو أكتر" : c);
+    }
+    idToken = d2.idToken || d1.idToken;
+    currentEmail = mail;
+    sessionStorage.setItem("elaraby_admin_email", mail);
+    sessionStorage.setItem("elaraby_admin_token", idToken);
+    sessionStorage.setItem("elaraby_admin_exp", String(Date.now() + (parseInt(d2.expiresIn,10)||3600)*1000));
+    $("pwCur").value = ""; $("pwNew").value = ""; $("pwNew2").value = "";
+    show(msg, "اتغيرت كلمة السر ✓ اكتبها في مكان آمن", "ok");
+  } catch(err){
+    show(msg, err.message || "التغيير فشل", "bad");
+  } finally {
+    $("pwBtn").disabled = false;
+  }
+});
+
 /* ================= استرجاع الجلسة ================= */
 (function boot(){
   const t = sessionStorage.getItem("elaraby_admin_token");
   const exp = parseInt(sessionStorage.getItem("elaraby_admin_exp") || "0", 10);
   if(t && Date.now() < exp - 30000){
     idToken = t;
+    currentEmail = sessionStorage.getItem("elaraby_admin_email") || "";
     enterApp();
   }
 })();
