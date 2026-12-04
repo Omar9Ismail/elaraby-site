@@ -370,13 +370,14 @@ p{margin:0}
 
 /* ---------- زر واتساب عائم ---------- */
 .fab{
-  position:fixed; left:14px; right:auto; bottom:14px; z-index:60;
+  position:fixed; left:14px; right:auto; bottom:60px; z-index:60;
   display:inline-flex; align-items:center; gap:6px; padding:7px 11px; border-radius:999px;
   background:linear-gradient(135deg,#25d366,#1da851); color:#fff; font-weight:700; font-size:12px;
   box-shadow:0 16px 30px -14px rgba(37,211,102,.8);
   transform:translateY(240%); opacity:0; pointer-events:none;
-  transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s, bottom .28s ease;
 }
+.fab.down{bottom:16px}
 .fab svg{width:15px;height:15px}
 .fab.show{transform:none; opacity:1; pointer-events:auto}
 @media(min-width:900px){.fab{display:none}}
@@ -386,7 +387,7 @@ p{margin:0}
   background:linear-gradient(135deg,#e6c477,#c9a24e); color:#141c2b;
   box-shadow:0 16px 30px -14px rgba(201,162,78,.85);
 }
-.fab-interest-wrap{position:fixed; right:10px; bottom:16px; z-index:61; display:inline-flex; align-items:center; gap:6px; transform:translateY(320%); opacity:0; pointer-events:none; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; touch-action:none; -webkit-user-select:none; user-select:none; cursor:grab}
+.fab-interest-wrap{position:fixed; left:10px; right:auto; bottom:16px; z-index:61; display:inline-flex; align-items:center; gap:6px; transform:translateY(320%); opacity:0; pointer-events:none; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; touch-action:none; -webkit-user-select:none; user-select:none; cursor:grab}
 .fab-interest-wrap.show{transform:none; opacity:1; pointer-events:auto}
 .fab-interest-wrap.dragging{transition:none; cursor:grabbing}
 .fab-interest-wrap.fab-off{opacity:0 !important; pointer-events:none}
@@ -1430,7 +1431,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
   const pill = document.getElementById("fabInterest");
   const x = document.getElementById("fabX");
   if(!wrap) return;
-  const KEY = "elaraby_fab_pos_v2";
+  const KEY = "elaraby_fab_pos_v3";
   const EDGE = 10;
   /* بيظهر بنفس طريقة زر واتساب: بعد ما الزائر ينزل تحت أول شاشة */
   let shown = false;
@@ -1471,9 +1472,9 @@ document.getElementById("year").textContent = new Date().getFullYear();
     const c = clampPos(saved.right, saved.top);
     place(c[0], c[1]);
   }else{
-    wrap.style.left = "auto";
+    wrap.style.right = "auto";
     wrap.style.top = "auto";
-    wrap.style.right = EDGE + "px";
+    wrap.style.left = EDGE + "px";
     wrap.style.bottom = "16px";
   }
 
@@ -1533,6 +1534,8 @@ document.getElementById("year").textContent = new Date().getFullYear();
     e.preventDefault(); e.stopPropagation();
     wrap.classList.remove("show");
     wrap.classList.add("hidden");
+    const wf = document.getElementById("fab");
+    if(wf) wf.classList.add("down");
   });
 })();
 </script>
