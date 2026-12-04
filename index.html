@@ -938,6 +938,19 @@ const FIREBASE = {
   });
 })();
 
+/* تنسيق الأرقام بشكل مقروء وموحّد */
+(function fmtNumbers(){
+  function local(v){
+    let d = String(v || "").replace(/[^0-9]/g, "");
+    if(d.indexOf("20") === 0) d = "0" + d.slice(2);
+    if(d.length === 11) return d.slice(0,4) + " " + d.slice(4,7) + " " + d.slice(7);
+    return d;
+  }
+  const wa = document.querySelector('[data-ph="whatsapp"]'); if(wa) wa.textContent = local(CONTACT.whatsapp);
+  const p1 = document.querySelector('[data-ph="phone1"]'); if(p1) p1.textContent = local(CONTACT.phone1);
+  const p2 = document.querySelector('[data-ph="phone2"]'); if(p2){ p2.textContent = local(CONTACT.phone2); p2.classList.remove("todo"); }
+})();
+
 /* ---------- (ب) جلب محتوى الشاليهات من Firestore (مرة واحدة + كاش) ---------- */
 const CACHE_KEY = "elaraby_site_content_v1";
 
