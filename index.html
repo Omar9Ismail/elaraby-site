@@ -377,8 +377,8 @@ p{margin:0}
   background:linear-gradient(135deg,#e6c477,#c9a24e); color:#141c2b;
   box-shadow:0 16px 30px -14px rgba(201,162,78,.85);
 }
-.fab-interest-wrap{position:fixed; right:10px; bottom:16px; z-index:61; display:inline-flex; align-items:center; gap:6px; opacity:0; transition:opacity .3s; touch-action:none; -webkit-user-select:none; user-select:none; cursor:grab}
-.fab-interest-wrap.show{opacity:1}
+.fab-interest-wrap{position:fixed; right:10px; bottom:64px; z-index:61; display:inline-flex; align-items:center; gap:6px; transform:translateY(160%); transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; touch-action:none; -webkit-user-select:none; user-select:none; cursor:grab}
+.fab-interest-wrap.show{transform:none}
 .fab-interest-wrap.dragging{transition:none; cursor:grabbing}
 .fab-interest-wrap.fab-off{opacity:0 !important; pointer-events:none}
 .fab-x{width:26px; height:26px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(11,28,46,.85); color:#fff; font-size:15px; line-height:1; display:grid; place-items:center; cursor:pointer; padding:0}
@@ -1409,11 +1409,19 @@ document.getElementById("year").textContent = new Date().getFullYear();
   const pill = document.getElementById("fabInterest");
   const x = document.getElementById("fabX");
   if(!wrap) return;
-  const KEY = "elaraby_fab_pos_v1";
+  const KEY = "elaraby_fab_pos_v2";
   const EDGE = 10;
-  /* ظاهر من أول ما الصفحة تفتح على الموبايل، من غير ما يستنى سكرول */
-  wrap.classList.remove("hidden");
-  wrap.classList.add("show");
+  /* بيظهر بنفس طريقة زر واتساب: بعد ما الزائر ينزل تحت أول شاشة */
+  let shown = false;
+  function onScroll(){
+    const on = window.scrollY > 380;
+    if(on !== shown){
+      shown = on;
+      wrap.classList.toggle("show", on);
+    }
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
 
   function vw(){ return window.innerWidth; }
   function vh(){ return window.innerHeight; }
@@ -1445,7 +1453,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     wrap.style.left = "auto";
     wrap.style.top = "auto";
     wrap.style.right = EDGE + "px";
-    wrap.style.bottom = "16px";
+    wrap.style.bottom = "64px";
   }
 
   let dragging = false, moved = 0, startX = 0, startY = 0, baseRight = 0, baseTop = 0, suppress = false;
