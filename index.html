@@ -1045,6 +1045,9 @@ function fetchContent(){
     applyTexts(fsValue(fields.texts));
     const teamVal = fsValue(fields.team);
     if(Array.isArray(teamVal) && teamVal.length) renderTeam(teamVal);
+    const villagesVal = fsValue(fields.villages);
+    window.__elarabyVillages = Array.isArray(villagesVal) ? villagesVal.filter(Boolean) : [];
+    if(window.__elarabySyncVillages) window.__elarabySyncVillages(window.__elarabyVillages);
     const chalets = fsValue(fields.chalets) || [];
     const items = [];
     chalets.forEach(function(c){
@@ -1173,11 +1176,20 @@ function flattenLocal(){
 
   let all = CHALETS.filter(function(c){ return c && c.photos && c.photos.length; });
   const names = [];
+  let adminVillages = (window.__elarabyVillages || []).filter(Boolean);
   function syncNames(){
     names.length = 0;
+    adminVillages.forEach(function(v){ if(v && names.indexOf(v) < 0) names.push(v); });
     all.forEach(function(c){ if(c.village && names.indexOf(c.village) < 0) names.push(c.village); });
   }
   syncNames();
+  window.__elarabySyncVillages = function(list){
+    adminVillages = Array.isArray(list) ? list.filter(Boolean) : [];
+    syncNames();
+    renderChips();
+    if(current !== "*" && names.indexOf(current) < 0) current = "*";
+    renderGrid();
+  };
 
   let current = "*";
 
@@ -1186,7 +1198,7 @@ function flattenLocal(){
   function renderChips(){
     let html = '<button class="chip" role="tab" data-v="*" aria-selected="'+(current==="*")+'">كل القرى <b>'+all.length+'</b></button>';
     names.forEach(function(v){
-      html += '<button class="chip" role="tab" data-v="'+v+'" aria-selected="'+(current===v)+'">'+v+' <b>'+count(v)+'</b></button>';
+      html += '<button class="chip" role="tab" data-v="'+v+'" aria-selected="'+(current===v)+'">'+v+(count(v) ? ' <b>'+count(v)+'</b>' : '')+'</button>';
     });
     chips.innerHTML = html;
   }
