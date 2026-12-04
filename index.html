@@ -767,12 +767,55 @@ html[dir=ltr] .svc-btn svg{transform:scaleX(-1)}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .svc-btn[disabled]{opacity:.55!important}
 #about,#units{background:radial-gradient(520px 340px at 86% 10%,rgba(217,179,86,.30),transparent 70%),radial-gradient(560px 380px at 6% 90%,rgba(20,48,73,.15),transparent 70%),linear-gradient(160deg,#fbf3df 0%,#f3ead3 44%,#e3ebf3 100%)!important}
-#about .about-text{background:linear-gradient(150deg,rgba(255,255,255,.66),rgba(255,255,255,.30));border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:30px 26px;box-shadow:0 26px 54px -30px rgba(11,28,46,.4),inset 0 1px 0 rgba(255,255,255,.95);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-#about .about-points li{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.95);border-radius:16px;padding:10px 14px;margin-top:10px;box-shadow:0 12px 24px -18px rgba(11,28,46,.4)}
-#units .section-head{background:linear-gradient(150deg,rgba(255,255,255,.66),rgba(255,255,255,.28));border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:26px 22px;box-shadow:0 26px 54px -30px rgba(11,28,46,.38),inset 0 1px 0 rgba(255,255,255,.95);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-#units .unit{border-radius:26px!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 24px 44px -26px rgba(11,28,46,.5)!important}
-#units .chip{box-shadow:0 10px 20px -14px rgba(11,28,46,.45)}
-@media(min-width:900px){#about .about-text{padding:38px 40px}}
+</style>
+<style id="v69">
+/* ===== v69 ===== */
+/* 1) hero logo: remove the gold aura completely, keep logo crisp */
+.logo-aura{display:none!important;animation:none!important;background:none!important}
+.logo-wrap{transform:none!important}
+.hero-logo,.logo-wrap .hero-logo{filter:none!important;-webkit-filter:none!important;image-rendering:auto!important;will-change:auto!important;backface-visibility:visible}
+.logo-wrap{will-change:auto!important}
+.brand img,.site-footer img{filter:none!important;image-rendering:auto!important}
+
+/* 2) services: flat navy, no halo behind the text, sharper type */
+#services{background:linear-gradient(170deg,#081827 0%,#0d2136 52%,#152c45 100%)!important}
+#services h2,#services h3,#services p,#services .eyebrow,#services .card h3,#services .card p,#services .section-head h2,#services .section-head p{text-shadow:none!important}
+#services .section-head h2{color:#fff!important}
+#services .section-head p{color:#dfe8f2!important}
+#services .card h3{color:#fff!important}
+#services .card p{color:#e7eef6!important}
+#services .card{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* 3) desktop: all four services visible, one big + three small below */
+@media(min-width:900px){
+  .svc-rail{padding:0 36px}
+  #services .cards.three{display:flex!important;flex-wrap:wrap;gap:18px;justify-content:center;align-items:stretch;overflow:visible!important;scroll-snap-type:none!important;padding:2px 0 4px!important;scroll-behavior:auto!important}
+  #services .cards.three .card{flex:0 0 calc((100% - 36px)/3);max-width:none;scroll-snap-align:none;cursor:pointer;opacity:.6!important;transform:none!important;
+    padding:18px 16px;min-height:126px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;
+    background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.035))!important;border:1px solid rgba(255,255,255,.18)!important;
+    box-shadow:0 18px 40px -32px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.16)!important;
+    transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+  #services .cards.three .card .ico{margin:0;width:44px;height:44px;flex:0 0 auto}
+  #services .cards.three .card h3{font-size:15.5px;margin:0;line-height:1.45}
+  #services .cards.three .card p{display:none}
+  #services .cards.three .card:not(.is-big):hover{opacity:.92!important;transform:translateY(-3px)!important;border-color:rgba(243,217,143,.5)!important}
+  #services .cards.three .card.is-big{order:-1;flex:0 0 100%;max-width:880px;opacity:1!important;cursor:default;
+    padding:32px 40px 30px;align-items:flex-start;text-align:start;gap:14px;min-height:0;
+    background:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.05))!important;
+    border:1px solid rgba(243,217,143,.45)!important;
+    box-shadow:0 34px 66px -36px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.32)!important;
+    animation:svcBigIn .45s cubic-bezier(.2,.7,.3,1) both}
+  #services .cards.three .card.is-big .ico{width:54px;height:54px;background:rgba(243,217,143,.18)!important;border-color:rgba(243,217,143,.55)!important}
+  #services .cards.three .card.is-big h3{font-size:23px;line-height:1.4;margin-top:2px}
+  #services .cards.three .card.is-big p{display:block;font-size:16px;line-height:1.95;margin:0;max-width:74ch}
+  @keyframes svcBigIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+  .svc-btn{top:0;margin-top:0;opacity:1!important;transition:transform .15s ease,box-shadow .2s ease}
+  .svc-btn[disabled]{opacity:1!important;cursor:pointer}
+  .svc-btn:hover{transform:scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  #services .cards.three .card.is-big{animation:none}
+}
 </style>
 </head>
 <body>
@@ -2034,6 +2077,55 @@ hero.addEventListener("pointermove",function(e){
   raf=requestAnimationFrame(function(){ raf=0; w.style.transform="translate3d("+(dx*8).toFixed(1)+"px,"+(dy*6).toFixed(1)+"px,0)"; a.style.setProperty("--ax",(dx*28).toFixed(1)+"px"); a.style.setProperty("--ay",(dy*22).toFixed(1)+"px"); });
 },{passive:true});
 hero.addEventListener("pointerleave",function(){ w.style.transform=""; a.style.setProperty("--ax","0px"); a.style.setProperty("--ay","0px"); });
+})();
+</script>
+<script id="v69js">
+(function(){
+  /* الهالة الذهبية حوالين اللوجو: تتشال نهائيا */
+  document.querySelectorAll('.logo-aura').forEach(function(e){ e.remove(); });
+  var lw=document.querySelector('.logo-wrap'); if(lw){ lw.style.transform=''; }
+
+  var c=document.querySelector('#services .cards.three'); if(!c) return;
+  var cards=[].slice.call(c.querySelectorAll('.card')); if(cards.length<2) return;
+  var rail=c.parentNode;
+  var prev=document.querySelector('.svc-prev'), next=document.querySelector('.svc-next');
+  var btns=[prev,next].filter(Boolean);
+  var idx=0, mq=window.matchMedia('(min-width:900px)');
+
+  /* الأسهم تفضل شغالة دايما (مش باهتة) */
+  btns.forEach(function(b){
+    try{ Object.defineProperty(b,'disabled',{configurable:true,get:function(){return false},set:function(){}}); }catch(e){ b.disabled=false; }
+    b.removeAttribute('disabled');
+  });
+
+  function place(){
+    if(!mq.matches||!rail) return;
+    var big=cards[idx]; if(!big) return;
+    var rb=rail.getBoundingClientRect(), bb=big.getBoundingClientRect();
+    var top=bb.top-rb.top+bb.height/2-23;
+    btns.forEach(function(b){ b.style.top=Math.max(6,top)+'px'; });
+  }
+  function render(){
+    if(!mq.matches){
+      cards.forEach(function(k){ k.classList.remove('is-big'); });
+      btns.forEach(function(b){ b.style.top=''; });
+      return;
+    }
+    cards.forEach(function(k,i){ k.classList.toggle('is-big', i===idx); });
+    place();
+  }
+  function go(i){ idx=(i+cards.length)%cards.length; render(); }
+
+  if(prev) prev.addEventListener('click',function(e){ if(!mq.matches) return; e.preventDefault(); e.stopImmediatePropagation(); go(idx-1); },true);
+  if(next) next.addEventListener('click',function(e){ if(!mq.matches) return; e.preventDefault(); e.stopImmediatePropagation(); go(idx+1); },true);
+  cards.forEach(function(k,i){
+    k.addEventListener('click',function(){ if(!mq.matches) return; if(i!==idx) go(i); });
+    k.addEventListener('keydown',function(e){ if(!mq.matches) return; if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(i);} });
+  });
+  if(mq.addEventListener) mq.addEventListener('change',render); else if(mq.addListener) mq.addListener(render);
+  window.addEventListener('resize',place);
+  window.addEventListener('load',function(){ render(); setTimeout(render,300); setTimeout(place,900); });
+  render(); setTimeout(render,200);
 })();
 </script>
 </body>
