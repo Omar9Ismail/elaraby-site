@@ -1581,5 +1581,169 @@ document.getElementById("year").textContent = new Date().getFullYear();
   if(bot){bot.addEventListener('click',function(e){e.preventDefault();var f=document.querySelector('.site-footer');window.scrollTo({top:f?f.offsetTop:document.body.scrollHeight,behavior:reduce?'auto':'smooth'});});}
 })();
 </script>
+<style>
+html.im-lock,html.im-lock body{overflow:hidden}
+#im{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(11,28,46,.62);overscroll-behavior:contain}
+#im.open{display:flex}
+#im *{box-sizing:border-box}
+#im .im-card{position:relative;width:100%;max-width:480px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:#fff;border-radius:26px;padding:24px 22px 20px;border:1px solid rgba(217,179,86,.35);box-shadow:0 30px 70px -30px rgba(0,0,0,.65);font-family:inherit;color:#17232f;text-align:start}
+#im .im-x{position:absolute;top:12px;inset-inline-end:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(11,28,46,.12);background:#0b1c2e;color:#f3d98f;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;margin:0}
+#im .kicker{display:inline-block;font-size:12.5px;font-weight:700;color:#b8933c;background:rgba(217,179,86,.14);border-radius:999px;padding:6px 14px;margin-bottom:12px}
+#im h2{margin:0 0 8px;font-size:24px;line-height:1.35;color:#0b1c2e}
+#im p.sub{margin:0 0 16px;font-size:14.5px;line-height:1.75;color:#5f6d7c}
+#im .row{display:grid;grid-template-columns:auto 1fr;gap:12px}
+#im .field{margin-bottom:13px}
+#im .field>label{display:block;font-size:14px;font-weight:700;color:#0b1c2e;margin-bottom:8px}
+#im .opt{font-weight:400;color:#5f6d7c;font-size:12.5px}
+#im .radios{display:grid;gap:10px}
+#im .radios.two{grid-template-columns:1fr 1fr}
+#im .radios.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#im .radios label{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 8px;border:1px solid rgba(11,28,46,.12);border-radius:15px;font-size:15px;cursor:pointer;background:#fff;margin:0}
+#im .radios label:has(input:checked){border-color:#d9b356;box-shadow:0 0 0 3px rgba(217,179,86,.18);background:rgba(217,179,86,.1)}
+#im .radios input{accent-color:#b8933c;width:18px;height:18px;flex:0 0 auto;padding:0}
+#im .num{direction:ltr;unicode-bidi:isolate}
+#im select,#im input[type=text],#im input[type=tel]{height:52px;border:1px solid rgba(11,28,46,.14);border-radius:15px;font-family:inherit;font-size:16px;background:#fff;color:#17232f;padding:0 14px;min-width:0;width:100%;margin:0}
+#im select{max-width:132px;font-weight:700}
+#im select:focus,#im input:focus{outline:none;border-color:#d9b356;box-shadow:0 0 0 3px rgba(217,179,86,.2)}
+#im button[type=submit]{width:100%;height:54px;margin-top:6px;border:0;border-radius:15px;cursor:pointer;font-family:inherit;font-size:17px;font-weight:800;color:#141c2b;background:linear-gradient(135deg,#f3d98f,#d9b356 55%,#b8933c);box-shadow:0 16px 30px -16px rgba(201,162,78,.9)}
+#im button[type=submit]:disabled{opacity:.65;cursor:default}
+#im .note{margin:14px 0 0;font-size:14px;line-height:1.7;color:#5f6d7c;min-height:22px}
+#im .note.err{color:#b3261e}
+#im .note.ok{color:#1b7f4b;font-weight:700}
+#im .alt{display:flex;justify-content:center;align-items:center;gap:16px;margin:18px 0 0;padding-top:18px;border-top:1px solid rgba(11,28,46,.09)}
+#im .alt a{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(11,28,46,.12);background:#fff;color:#0b1c2e}
+#im .alt a svg{width:22px;height:22px}
+#im .alt a.wa{color:#1da851}
+#im .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+</style>
+<div id="im" role="dialog" aria-modal="true" aria-labelledby="imT" aria-hidden="true"><div class="im-card"><button type="button" class="im-x" aria-label="إغلاق">&#215;</button><span class="kicker">شركة العربي للتسويق العقاري</span><h2 id="imT">سجل اهتمامك</h2><p class="sub">اترك بياناتك وسنتواصل معك في أقرب وقت على الطريقة التي تفضلها.</p><form data-interest novalidate>
+      <div class="field">
+        <label for="im-name">الاسم <span class="opt">(اختياري)</span></label>
+        <input id="im-name" data-name type="text" autocomplete="name" maxlength="40" placeholder="اسمك">
+      </div>
+      <div class="field">
+        <label for="im-phone">رقم الموبايل <span style="color:var(--gold-3)">*</span></label>
+        <div class="row">
+          <select data-country aria-label="كود الدولة"></select>
+          <input id="im-phone" data-phone type="tel" inputmode="numeric" autocomplete="tel" placeholder="1xxxxxxxxx" aria-label="رقم الموبايل" maxlength="15">
+        </div>
+      </div>
+      <div class="field">
+        <label>طريقة التواصل</label>
+        <div class="radios two">
+          <label><input type="radio" name="method" value="whatsapp" checked> واتساب</label>
+          <label><input type="radio" name="method" value="call"> مكالمة</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>الوقت المناسب</label>
+        <div class="radios three">
+          <label><input type="radio" name="time" value="morning" checked> <span class="num">9 - 12</span></label>
+          <label><input type="radio" name="time" value="midday"> <span class="num">12 - 3</span></label>
+          <label><input type="radio" name="time" value="afternoon"> <span class="num">3 - 6</span></label>
+        </div>
+      </div>
+      <button type="submit">سجّل رقمك</button>
+      <p class="note" role="status" aria-live="polite"></p>
+      <input class="hp" data-hp type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </form><div class="alt">
+      <a href="tel:+201064064045" aria-label="اتصل بينا" title="اتصل بينا">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+      </a>
+      <a class="wa" href="https://wa.me/201064064045" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.55 3.75 1.5 5.28L2 22l5-1.62a9.8 9.8 0 0 0 5.04 1.38c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm0 17.9c-1.6 0-3.1-.44-4.38-1.2l-.31-.19-3.1 1 .95-3.02-.2-.32a7.98 7.98 0 0 1-1.24-4.3c0-4.42 3.6-8.02 8.02-8.02s8.02 3.6 8.02 8.02-3.6 8.03-8.02 8.03Zm4.5-5.9c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.32-.74-1.8-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28Z"/></svg>
+      </a>
+    </div></div></div>
+<script>
+(function(){
+  const COUNTRIES = [
+    {c:"EG", d:"+20", n:10, label:"مصر +20"},
+    {c:"SA", d:"+966", n:9, label:"السعودية +966"},
+    {c:"AE", d:"+971", n:9, label:"الإمارات +971"},
+    {c:"KW", d:"+965", n:8, label:"الكويت +965"},
+    {c:"QA", d:"+974", n:8, label:"قطر +974"},
+    {c:"BH", d:"+973", n:8, label:"البحرين +973"},
+    {c:"OM", d:"+968", n:8, label:"عمان +968"},
+    {c:"JO", d:"+962", n:9, label:"الأردن +962"},
+    {c:"LB", d:"+961", n:8, label:"لبنان +961"},
+    {c:"IQ", d:"+964", n:10, label:"العراق +964"},
+    {c:"PS", d:"+970", n:9, label:"فلسطين +970"},
+    {c:"LY", d:"+218", n:9, label:"ليبيا +218"},
+    {c:"SD", d:"+249", n:9, label:"السودان +249"},
+    {c:"MA", d:"+212", n:9, label:"المغرب +212"},
+    {c:"DZ", d:"+213", n:9, label:"الجزائر +213"},
+    {c:"TN", d:"+216", n:8, label:"تونس +216"},
+    {c:"TR", d:"+90",  n:10, label:"تركيا +90"},
+    {c:"US", d:"+1",   n:10, label:"أمريكا +1"},
+    {c:"GB", d:"+44",  n:10, label:"بريطانيا +44"}
+  ];
+  const form = document.querySelector("#im [data-interest]");
+  const sel = form.querySelector("[data-country]");
+  const phone = form.querySelector("[data-phone]");
+  const note = form.querySelector(".note");
+  const btn = form.querySelector("button[type=submit]");
+  let opened = Date.now();
+  sel.innerHTML = COUNTRIES.map(function(x){ return '<option value="' + x.c + '">' + x.label + '</option>'; }).join("");
+  function digits(v){ return String(v || "").replace(/[^0-9]/g, ""); }
+  function country(){ return COUNTRIES.filter(function(x){ return x.c === sel.value; })[0] || COUNTRIES[0]; }
+  function ph(){ return "1".padEnd(Math.max(country().n - 1, 6), "x"); }
+  function setNote(t, cls){ note.textContent = t; note.className = "note" + (cls ? " " + cls : ""); }
+  phone.placeholder = ph();
+  sel.addEventListener("change", function(){ phone.placeholder = ph(); setNote(""); });
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    const c = country();
+    const num = digits(phone.value).replace(/^0+/, "");
+    if(!num){ setNote("يرجى إدخال رقم الموبايل أولًا.", "err"); phone.focus(); return; }
+    if(num.length !== c.n){ setNote("يجب أن يتكون رقم " + c.label.split(" ")[0] + " من " + c.n + " أرقام.", "err"); phone.focus(); return; }
+    if(form.querySelector("[data-hp]").value) return;
+    if(Date.now() - opened < 3000){ setNote("انتظر لحظة ثم حاول مرة أخرى.", "err"); return; }
+    btn.disabled = true; setNote("جارٍ الإرسال...");
+    try {
+      const url = "https://firestore.googleapis.com/v1/projects/" + FIREBASE.projectId +
+                  "/databases/(default)/documents/interest?key=" + FIREBASE.apiKey;
+      const nameVal = (form.querySelector("[data-name]").value || "").trim();
+      const methodVal = (form.querySelector('input[name=method]:checked') || {}).value || "whatsapp";
+      const timeVal = (form.querySelector('input[name=time]:checked') || {}).value || "morning";
+      const fields = {
+        phone: {stringValue: c.d + num},
+        method: {stringValue: methodVal},
+        time: {stringValue: timeVal},
+        status: {stringValue: "new"},
+        src: {stringValue: "site"}
+      };
+      if(nameVal) fields.name = {stringValue: nameVal};
+      const r = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({fields: fields})});
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      phone.value = ""; form.querySelector("[data-name]").value = "";
+      setNote("تم استلام رقمك، وسنتواصل معك في أقرب وقت.", "ok");
+    } catch(err){
+      setNote("تعذّر التسجيل حاليًا، يرجى المحاولة مرة أخرى أو التواصل معنا على واتساب.", "err");
+    } finally { btn.disabled = false; }
+  });
+
+  const im = document.getElementById("im");
+  let lastFocus = null;
+  function openM(e){
+    if(e) e.preventDefault();
+    lastFocus = document.activeElement;
+    opened = Date.now(); setNote("");
+    im.classList.add("open"); im.setAttribute("aria-hidden","false");
+    document.documentElement.classList.add("im-lock");
+    setTimeout(function(){ var n = form.querySelector("[data-name]"); if(n) n.focus({preventScroll:true}); }, 60);
+  }
+  function closeM(){
+    im.classList.remove("open"); im.setAttribute("aria-hidden","true");
+    document.documentElement.classList.remove("im-lock");
+    if(lastFocus && lastFocus.focus) try{ lastFocus.focus({preventScroll:true}); }catch(err){}
+  }
+  const pill = document.getElementById("fabInterest");
+  if(pill) pill.addEventListener("click", openM);
+  im.querySelector(".im-x").addEventListener("click", closeM);
+  im.addEventListener("click", function(e){ if(e.target === im) closeM(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && im.classList.contains("open")) closeM(); });
+})();
+</script>
 </body>
 </html>
