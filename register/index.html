@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>شركة العربي للتسويق العقاري</title>
-<meta name="description" content="اكتب رقمك وهنكلمك. شركة العربي للتسويق العقاري - إيجار شاليهات وبيع وشراء وحدات.">
+<meta name="description" content="اترك رقمك وسنتواصل معك. شركة العربي للتسويق العقاري - إيجار شاليهات وبيع وشراء وحدات.">
 <meta name="theme-color" content="#0b1c2e">
 <link rel="icon" href="/1-favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/2-favicon-32.png">
@@ -100,7 +100,7 @@ main{padding-bottom:calc(40px + env(safe-area-inset-bottom, 0px))}
   <div class="card">
     <span class="kicker">شركة العربي للتسويق العقاري</span>
     <h1>سجل اهتمامك</h1>
-    <p class="sub">اكتب رقمك بس وهنكلمك في أقرب وقت. مفيش أي بيانات تانية مطلوبة.</p>
+    <p class="sub">اترك رقمك فقط وسنتواصل معك في أقرب وقت. لا حاجة إلى أي بيانات أخرى.</p>
     <form data-interest novalidate>
       <div class="field">
         <label for="rf-name">الاسم <span class="opt">(اختياري)</span></label>
@@ -188,11 +188,11 @@ const FIREBASE = { projectId: "elaraby-leads", apiKey: "AIzaSyBx8B6XjQ6mMo3UR3bG
     e.preventDefault();
     const c = country();
     const num = digits(phone.value).replace(/^0+/, "");
-    if(!num){ setNote("اكتب رقم الموبايل الأول.", "err"); phone.focus(); return; }
-    if(num.length !== c.n){ setNote("رقم " + c.label.split(" ")[0] + " لازم يكون " + c.n + " رقم.", "err"); phone.focus(); return; }
+    if(!num){ setNote("يرجى إدخال رقم الموبايل أولًا.", "err"); phone.focus(); return; }
+    if(num.length !== c.n){ setNote("يجب أن يتكون رقم " + c.label.split(" ")[0] + " من " + c.n + " أرقام.", "err"); phone.focus(); return; }
     if(form.querySelector("[data-hp]").value) return;
-    if(Date.now() - opened < 3000){ setNote("استنى لحظة وجرب تاني.", "err"); return; }
-    btn.disabled = true; setNote("بنرسل...");
+    if(Date.now() - opened < 3000){ setNote("انتظر لحظة ثم حاول مرة أخرى.", "err"); return; }
+    btn.disabled = true; setNote("جارٍ الإرسال...");
     try {
       const url = "https://firestore.googleapis.com/v1/projects/" + FIREBASE.projectId +
                   "/databases/(default)/documents/interest?key=" + FIREBASE.apiKey;
@@ -211,9 +211,9 @@ const FIREBASE = { projectId: "elaraby-leads", apiKey: "AIzaSyBx8B6XjQ6mMo3UR3bG
         body: JSON.stringify({fields: fields})});
       if(!r.ok) throw new Error("HTTP " + r.status);
       phone.value = ""; form.querySelector("[data-name]").value = "";
-      setNote("وصلنا رقمك، وهنكلمك في أقرب وقت.", "ok");
+      setNote("تم استلام رقمك، وسنتواصل معك في أقرب وقت.", "ok");
     } catch(err){
-      setNote("مش عارفين نسجل دلوقتي، جرب تاني أو كلمنا على واتساب.", "err");
+      setNote("تعذّر التسجيل حاليًا، يرجى المحاولة مرة أخرى أو التواصل معنا على واتساب.", "err");
     } finally { btn.disabled = false; }
   });
 })();
