@@ -363,22 +363,23 @@ p{margin:0}
 
 /* ---------- زر واتساب عائم ---------- */
 .fab{
-  position:fixed; inset-inline-end:14px; bottom:14px; z-index:60;
-  display:inline-flex; align-items:center; gap:7px; padding:10px 15px; border-radius:999px;
-  background:linear-gradient(135deg,#25d366,#1da851); color:#fff; font-weight:700; font-size:13.5px;
+  position:fixed; left:14px; right:auto; bottom:14px; z-index:60;
+  display:inline-flex; align-items:center; gap:6px; padding:7px 11px; border-radius:999px;
+  background:linear-gradient(135deg,#25d366,#1da851); color:#fff; font-weight:700; font-size:12px;
   box-shadow:0 16px 30px -14px rgba(37,211,102,.8);
-  transform:translateY(120%); transition:transform .45s cubic-bezier(.2,.8,.2,1);
+  transform:translateY(240%); opacity:0; pointer-events:none;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s;
 }
-.fab svg{width:20px;height:20px}
-.fab.show{transform:none}
+.fab svg{width:15px;height:15px}
+.fab.show{transform:none; opacity:1; pointer-events:auto}
 @media(min-width:900px){.fab{display:none}}
 .fab-interest{
-  position:static; transform:none; inset:auto;
+  position:static; transform:none; inset:auto; opacity:1; pointer-events:auto;
   padding:7px 11px; font-size:12px; gap:6px;
   background:linear-gradient(135deg,#e6c477,#c9a24e); color:#141c2b;
   box-shadow:0 16px 30px -14px rgba(201,162,78,.85);
 }
-.fab-interest-wrap{position:fixed; right:10px; bottom:64px; z-index:61; display:inline-flex; align-items:center; gap:6px; transform:translateY(320%); opacity:0; pointer-events:none; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; touch-action:none; -webkit-user-select:none; user-select:none; cursor:grab}
+.fab-interest-wrap{position:fixed; right:10px; bottom:16px; z-index:61; display:inline-flex; align-items:center; gap:6px; transform:translateY(320%); opacity:0; pointer-events:none; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; touch-action:none; -webkit-user-select:none; user-select:none; cursor:grab}
 .fab-interest-wrap.show{transform:none; opacity:1; pointer-events:auto}
 .fab-interest-wrap.dragging{transition:none; cursor:grabbing}
 .fab-interest-wrap.fab-off{opacity:0 !important; pointer-events:none}
@@ -1396,7 +1397,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     wrap.style.left = "auto";
     wrap.style.top = "auto";
     wrap.style.right = EDGE + "px";
-    wrap.style.bottom = "64px";
+    wrap.style.bottom = "16px";
   }
 
   let dragging = false, moved = 0, startX = 0, startY = 0, baseRight = 0, baseTop = 0, suppress = false;
