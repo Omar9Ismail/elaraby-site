@@ -558,7 +558,7 @@ p{margin:0}
     </a>
     <nav class="nav" aria-label="القائمة الرئيسية">
       <a href="#about" data-t="nav_about">عن الشركة</a>
-      <a href="#chalets" data-t="nav_chalets">شاليهات للبيع</a>
+      <a href="#units" data-t="nav_chalets">شاليهات للبيع</a>
       <a href="#services" data-t="nav_services">خدماتنا</a>
       <a href="#work" data-t="nav_work">سابقة الأعمال</a>
       <a href="#contact" data-t="nav_contact">تواصل</a>
@@ -588,7 +588,7 @@ p{margin:0}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
             <span data-t="cta_register">سجّل رقمك</span>
           </a>
-          <a class="btn btn-ghost" href="#chalets"><span data-t="cta_browse">استعرض الشاليهات</span></a>
+          <a class="btn btn-ghost" href="#units"><span data-t="cta_browse">استعرض الشاليهات</span></a>
         </div>
         <div class="areas-line fade d4">
           <span>العين السخنة</span><span>السويس</span><span>القاهرة</span>
@@ -635,25 +635,6 @@ p{margin:0}
           </ul>
         </div>
 
-        <div class="gallery reveal" id="chalets" style="--d:120ms">
-          <div class="eyebrow">شاليهات للبيع</div>
-          <h2 style="margin-bottom:6px" data-t="gallery_h2">صور من وحداتنا</h2>
-          <p style="color:var(--muted); font-size:14.5px; margin-bottom:18px" data-t="gallery_p">
-            للاستفسار عن أي وحدة، تواصل معنا على واتساب.
-          </p>
-
-          <div class="carousel" id="carousel" aria-roledescription="عرض صور" aria-label="صور شاليهات للبيع">
-            <div class="track" id="track"></div>
-            <button class="c-nav c-prev" id="cPrev" type="button" aria-label="الصورة السابقة">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-            </button>
-            <button class="c-nav c-next" id="cNext" type="button" aria-label="الصورة التالية">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
-          </div>
-          <div class="c-dots" id="dots"></div>
-          <p class="gallery-note">الصور للعرض، ويتم تحديثها باستمرار.</p>
-        </div>
 
       </div>
     </div>
@@ -722,6 +703,16 @@ p{margin:0}
           <p data-t="svc3_p">
             نسوّق وحدات أصحابها ومشاريع المطورين إلى عملاء يبحثون عن الشراء أو الإيجار،
             ونعرض المشروع بمواصفاته وخطة السداد.
+          </p>
+        </article>
+        <article class="card reveal" style="--d:300ms">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v5H4z"/><path d="M17 6.5h3v4h-9"/><path d="M11 10.5v3"/><path d="M8.5 13.5h5V21h-5z"/></svg>
+          </div>
+          <h3 data-t="svc4_t">تشطيب وتجهيز الشاليهات</h3>
+          <p data-t="svc4_p">
+            تشطيب الشاليهات وتجهيزها بالكامل، من أعمال الكهرباء والسباكة والدهانات حتى
+            التأثيث والتسليم جاهزًا للسكن أو للتأجير.
           </p>
         </article>
       </div>
@@ -829,7 +820,7 @@ p{margin:0}
     </div>
     <nav class="footer-links" aria-label="روابط الفوتر">
       <a href="#about" data-t="fnav_about">عن الشركة</a>
-      <a href="#chalets" data-t="fnav_chalets">شاليهات للبيع</a>
+      <a href="#units" data-t="fnav_chalets">شاليهات للبيع</a>
       <a href="#services" data-t="fnav_services">خدماتنا</a>
       <a href="#work" data-t="fnav_work">سابقة الأعمال</a>
       <a href="#contact" data-t="fnav_contact">تواصل</a>
@@ -1064,75 +1055,14 @@ function fetchContent(){
   });
 }
 
-/* ---------- (ج) بناء الكاروسيل ---------- */
-const track = document.getElementById("track");
-const dotsBox = document.getElementById("dots");
-const carousel = document.getElementById("carousel");
-let slides = [], idx = 0, timer = null;
-
-function phSlide(i){
-  return '<div class="slide" role="group" aria-roledescription="صورة" aria-label="'+(i+1)+' من '+slides.length+'">' +
-    '<div class="ph">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>' +
-      '<b>مكان صورة الشاليه</b><span>الصور هتظهر هنا أول ما تتضاف</span>' +
-    '</div></div>';
-}
-function photoSlide(it, i){
-  const cap = [it.village, it.caption].filter(Boolean).join(" · ");
-  return '<div class="slide" role="group" aria-roledescription="صورة" aria-label="'+(i+1)+' من '+slides.length+'">' +
-    '<img src="'+it.url+'" alt="'+(cap||"شاليه للبيع")+'" loading="'+(i===0?"eager":"lazy")+'" decoding="async">' +
-    (cap ? '<div class="slide-cap"><span>'+cap+'</span></div>' : "") +
-  '</div>';
-}
-function render(items){
-  slides = items && items.length ? items : [1,2,3,4].map(function(){ return null; });
-  track.innerHTML = slides.map(function(it,i){ return it ? photoSlide(it,i) : phSlide(i); }).join("");
-  dotsBox.innerHTML = slides.map(function(_,i){
-    return '<button type="button" aria-label="اذهب للصورة '+(i+1)+'"'+(i===0?' aria-current="true"':'')+'></button>';
-  }).join("");
-  dotsBox.style.display = slides.length > 1 ? "flex" : "none";
-  document.getElementById("cPrev").style.display = slides.length > 1 ? "" : "none";
-  document.getElementById("cNext").style.display = slides.length > 1 ? "" : "none";
-  idx = 0;
-  markActive();
-  startAuto();
-}
-
-function dirSign(){ return getComputedStyle(track).direction === "rtl" ? -1 : 1; }
-function goTo(i){
-  const n = slides.length; if(!n) return;
-  idx = (i + n) % n;
-  track.scrollTo({left: dirSign() * idx * track.clientWidth, behavior:"smooth"});
-  markActive();
-}
-function markActive(){
-  Array.from(track.children).forEach(function(el,i){ el.classList.toggle("is-active", i===idx); });
-  Array.from(dotsBox.children).forEach(function(b,i){
-    if(i===idx) b.setAttribute("aria-current","true"); else b.removeAttribute("aria-current");
-  });
-}
-function startAuto(){
-  stopAuto();
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if(slides.length < 2) return;
-  timer = setInterval(function(){ if(!document.hidden) goTo(idx+1); }, 5200);
-}
-function stopAuto(){ if(timer){ clearInterval(timer); timer = null; } }
-
-document.getElementById("cNext").addEventListener("click", function(){ goTo(idx+1); startAuto(); });
-document.getElementById("cPrev").addEventListener("click", function(){ goTo(idx-1); startAuto(); });
-dotsBox.addEventListener("click", function(e){
-  const b = e.target.closest("button"); if(!b) return;
-  goTo(Array.prototype.indexOf.call(dotsBox.children, b)); startAuto();
-});
-track.addEventListener("scroll", function(){
-  const w = track.clientWidth || 1;
-  const i = Math.round(Math.abs(track.scrollLeft) / w);
-  if(i !== idx){ idx = i; markActive(); }
-}, {passive:true});
-["pointerdown","mouseenter","focusin"].forEach(function(ev){ carousel.addEventListener(ev, stopAuto); });
-["mouseleave","touchend"].forEach(function(ev){ carousel.addEventListener(ev, startAuto); });
-document.addEventListener("visibilitychange", function(){ if(document.hidden) stopAuto(); else startAuto(); });
+/* ---------- (ج) الكاروسيل القديم اتشال: صور الوحدات بقت في قسم "شاليهات للبيع" حسب القرية ---------- */
+let slides = [];
+function render(){ /* لا يوجد كاروسيل */ }
+function goTo(){}
+function markActive(){}
+function startAuto(){}
+function stopAuto(){}
+function dirSign(){ return getComputedStyle(document.documentElement).direction === "rtl" ? -1 : 1; }
 
 /* أول رسم: من الكاش فورًا، وبعدين نجيب الجديد في الخلفية */
 renderTeam(TEAM_FALLBACK);
