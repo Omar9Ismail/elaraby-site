@@ -51,8 +51,10 @@ p.sub{margin:0 0 26px; font-size:15px; line-height:1.75; color:var(--muted)}
 .field .opt{font-weight:400; color:var(--muted); font-size:12.5px}
 .radios{display:grid; gap:10px}
 .radios.two{grid-template-columns:1fr 1fr}
-.radios.three{grid-template-columns:repeat(3,1fr)}
-.radios label{display:flex; align-items:center; gap:9px; height:54px; padding:0 14px; border:1px solid var(--line-soft); border-radius:15px; font-size:15px; cursor:pointer; background:#fff; white-space:nowrap}
+.radios.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.radios label{display:flex; align-items:center; justify-content:center; gap:8px; height:54px; padding:0 8px; border:1px solid var(--line-soft); border-radius:15px; font-size:15px; cursor:pointer; background:#fff; white-space:nowrap; min-width:0; overflow:hidden}
+.radios.two label{font-size:15.5px; padding:0 12px}
+.num{direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums}
 .radios label:has(input:checked){border-color:var(--gold); box-shadow:0 0 0 3px rgba(217,179,86,.16)}
 .radios input{accent-color:var(--gold-3); width:18px; height:18px; flex:0 0 auto}
 
@@ -71,11 +73,15 @@ button:disabled{opacity:.65; cursor:default}
 .note{margin:16px 0 0; font-size:14px; line-height:1.7; color:var(--muted); min-height:24px}
 .note.err{color:#b3261e}
 .note.ok{color:#1b7f4b; font-weight:700}
-.alt{margin:22px 0 0; padding-top:20px; border-top:1px solid var(--line-soft); display:flex; gap:10px; flex-wrap:wrap; font-size:14px; color:var(--muted)}
-.alt a{font-weight:700; color:var(--ink); border:1px solid var(--line-soft); border-radius:999px; padding:9px 16px; transition:border-color .2s,color .2s}
-.alt a:hover{border-color:var(--gold); color:var(--gold-3)}
+.alt{display:flex; justify-content:center; align-items:center; gap:16px; margin:26px 0 0; padding-top:22px; border-top:1px solid var(--line-soft)}
+.alt a{width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:1px solid var(--line-soft); background:#fff; color:var(--ink); transition:border-color .2s, transform .15s, box-shadow .2s}
+.alt a:hover{border-color:var(--gold); box-shadow:0 10px 20px -14px rgba(11,28,46,.5)}
+.alt a:active{transform:translateY(1px)}
+.alt a svg{width:23px; height:23px}
+.alt a.wa{color:#1da851}
 .hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
-footer{padding:0 20px 26px; text-align:center; color:rgba(233,238,245,.55); font-size:12.5px}
+footer{padding:0 20px calc(28px + env(safe-area-inset-bottom, 0px)); text-align:center; color:rgba(233,238,245,.55); font-size:12.5px}
+main{padding-bottom:calc(40px + env(safe-area-inset-bottom, 0px))}
 @media (max-width:420px){
   .card{padding:26px 18px 22px; border-radius:22px}
   h1{font-size:22px}
@@ -117,9 +123,9 @@ footer{padding:0 20px 26px; text-align:center; color:rgba(233,238,245,.55); font
       <div class="field">
         <label>الوقت المناسب</label>
         <div class="radios three">
-          <label><input type="radio" name="time" value="morning" checked> 9 - 12</label>
-          <label><input type="radio" name="time" value="midday"> 12 - 3</label>
-          <label><input type="radio" name="time" value="afternoon"> 3 - 6</label>
+          <label><input type="radio" name="time" value="morning" checked> <span class="num">9 - 12</span></label>
+          <label><input type="radio" name="time" value="midday"> <span class="num">12 - 3</span></label>
+          <label><input type="radio" name="time" value="afternoon"> <span class="num">3 - 6</span></label>
         </div>
       </div>
       <button type="submit">سجّل رقمك</button>
@@ -127,9 +133,12 @@ footer{padding:0 20px 26px; text-align:center; color:rgba(233,238,245,.55); font
       <input class="hp" data-hp type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
     </form>
     <div class="alt">
-      <span>أو كلمنا على:</span>
-      <a href="https://wa.me/201064064045" target="_blank" rel="noopener">واتساب</a>
-      <a href="tel:+201064064045">01064064045</a>
+      <a href="tel:+201064064045" aria-label="اتصل بينا" title="اتصل بينا">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+      </a>
+      <a class="wa" href="https://wa.me/201064064045" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.55 3.75 1.5 5.28L2 22l5-1.62a9.8 9.8 0 0 0 5.04 1.38c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm0 17.9c-1.6 0-3.1-.44-4.38-1.2l-.31-.19-3.1 1 .95-3.02-.2-.32a7.98 7.98 0 0 1-1.24-4.3c0-4.42 3.6-8.02 8.02-8.02s8.02 3.6 8.02 8.02-3.6 8.03-8.02 8.03Zm4.5-5.9c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.32-.74-1.8-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28Z"/></svg>
+      </a>
     </div>
   </div>
 </main>
