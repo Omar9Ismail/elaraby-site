@@ -623,6 +623,14 @@ background-repeat:repeat;background-size:420px 420px;animation:decoFloat 120s li
 .site-footer .hours-row b{color:#f3d98f!important;font-weight:800!important}
 .site-footer .hours-row span{color:#fff!important;font-weight:700!important}
 .site-footer .hours-row .off{color:#f08a8a!important;font-weight:800!important}
+
+/* ===== أزرار التنقل السريع (أول / آخر الصفحة) ===== */
+.scroll-nav{position:fixed;right:10px;bottom:58px;z-index:60;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.scroll-nav.show{opacity:1;transform:none;pointer-events:auto}
+.scroll-btn{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e6c477,#c9a24e);color:#141c2b;border:1px solid rgba(243,217,143,.55);box-shadow:0 12px 24px -14px rgba(201,162,78,.9);transition:transform .18s,box-shadow .18s}
+.scroll-btn svg{width:16px;height:16px}
+.scroll-btn:active{transform:scale(.93)}
+@media(min-width:900px){.scroll-nav{right:22px;bottom:22px}}
 </style>
 </head>
 <body>
@@ -652,7 +660,7 @@ background-repeat:repeat;background-size:420px 420px;animation:decoFloat 120s li
 <main id="top">
 
   <!-- ===================== الهيرو ===================== -->
-  <section class="hero">
+  <section class="hero" id="top">
     <div class="wrap hero-in">
       <div class="hero-copy">
         <img class="hero-logo fade" src="2-logo.png" alt="شركة العربي للتسويق العقاري والسياحي" width="200" height="201">
@@ -903,6 +911,11 @@ background-repeat:repeat;background-size:420px 420px;animation:decoFloat 120s li
     <div class="copy">© <span id="year">2026</span> <span data-t="foot_copy">العربي للاستثمار العقاري. جميع الحقوق محفوظة.</span></div>
   </div>
 </footer>
+
+<nav class="scroll-nav" id="scrollNav" aria-label="تنقل سريع">
+  <a class="scroll-btn" id="btnTop" href="#top" aria-label="أول الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14.5l6-6 6 6"/></svg></a>
+  <a class="scroll-btn" id="btnBottom" href="#contact" aria-label="آخر الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></a>
+</nav>
 
 <a class="fab" id="fab" href="https://wa.me/201064064045" target="_blank" rel="noopener" aria-label="تواصل على واتساب">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.55 3.75 1.5 5.28L2 22l5-1.62a9.8 9.8 0 0 0 5.04 1.38c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm0 17.9c-1.6 0-3.1-.44-4.38-1.2l-.31-.19-3.1 1 .95-3.02-.2-.32a7.98 7.98 0 0 1-1.24-4.3c0-4.42 3.6-8.02 8.02-8.02s8.02 3.6 8.02 8.02-3.6 8.03-8.02 8.03Zm4.5-5.9c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.32-.74-1.8-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28Z"/></svg>
@@ -1524,6 +1537,22 @@ document.getElementById("year").textContent = new Date().getFullYear();
     wrap.classList.remove("show");
     wrap.classList.add("hidden");
   });
+})();
+</script>
+
+<script>
+/* أزرار التنقل السريع: تظهر بعد النزول شوية */
+(function(){
+  var nav=document.getElementById('scrollNav');
+  if(!nav) return;
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function upd(){ if(window.scrollY>320){nav.classList.add('show');} else {nav.classList.remove('show');} }
+  window.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  upd();
+  var top=document.getElementById('btnTop'), bot=document.getElementById('btnBottom');
+  if(top){top.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});}
+  if(bot){bot.addEventListener('click',function(e){e.preventDefault();var f=document.querySelector('.site-footer');window.scrollTo({top:f?f.offsetTop:document.body.scrollHeight,behavior:reduce?'auto':'smooth'});});}
 })();
 </script>
 </body>
