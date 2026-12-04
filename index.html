@@ -490,10 +490,10 @@ p{margin:0}
 .team-rail{overflow:hidden; position:relative; padding:10px 0 6px; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.team-track{display:flex; width:max-content; gap:30px; align-items:flex-start; animation:teamScroll 42s linear infinite}
+.team-track{display:flex; direction:ltr; width:max-content; gap:30px; align-items:flex-start; animation:teamScroll 42s linear infinite}
 .team-rail:hover .team-track{animation-play-state:paused}
 @keyframes teamScroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
-.team-person{width:170px; text-align:center}
+.team-person{width:170px; text-align:center; direction:rtl}
 .team-person .team-phone{display:block; font-size:13px; color:var(--ink); direction:ltr; unicode-bidi:plaintext; margin-top:6px; font-weight:700}
 .team-person .team-wa{display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:7px 14px; border-radius:999px; background:#25d366; color:#fff; font-size:12.5px; font-weight:700; text-decoration:none; box-shadow:0 8px 16px -10px rgba(37,211,102,.9)}
 .team-person .team-wa:hover{filter:brightness(1.05)}
