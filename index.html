@@ -556,32 +556,35 @@ p{margin:0}
 </style>
 <style id="palette-final">
 /* ===== ألوان الأقسام: كريمي+دهبي / كحلي+دهبي بالتبادل (من نحن كحلي) ===== */
-#about,#services,#hours{background:radial-gradient(130% 90% at 100% 0%,rgba(243,217,143,.13),transparent 58%),radial-gradient(110% 80% at 0% 100%,rgba(243,217,143,.07),transparent 55%),linear-gradient(160deg,#081827 0%,#0f2438 52%,#193553 100%)!important}
-#units,#work,.why,#team{background:#f7f4ee!important}
+#about,#services,.why,#hours{background:radial-gradient(130% 90% at 100% 0%,rgba(243,217,143,.13),transparent 58%),radial-gradient(110% 80% at 0% 100%,rgba(243,217,143,.07),transparent 55%),linear-gradient(160deg,#081827 0%,#0f2438 52%,#193553 100%)!important}
+#units,#work,#team{background:#f7f4ee!important}
 .site-footer{background:#f7f4ee!important;color:#243447!important}
 #about,#services,#hours,#units,#work,.why,#team{position:relative;overflow:hidden;isolation:isolate;}
 #about>.wrap,#services>.wrap,#hours>.wrap,#units>.wrap,#work>.wrap,.why>.wrap,#team>.wrap{position:relative;z-index:1}
 /* أشكال خفيفة بتطفو في الخلفية: دهبي على الكحلي، كحلي ودهبي على الكريمي */
 #about::after,#services::after,#hours::after,#units::after,#work::after,.why::after,#team::after{content:"";position:absolute;inset:-40px;pointer-events:none;z-index:-1;
 background-repeat:repeat;background-size:260px 260px;animation:decoFloat 120s linear infinite alternate}
-#about::after,#services::after,#hours::after{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><g fill='%23f3d98f'><rect x='24' y='36' width='30' height='30' rx='3' opacity='.16'/><rect x='176' y='104' width='16' height='16' rx='2' opacity='.13'/><polygon points='96,186 118,224 74,224' opacity='.15'/><polygon points='210,44 236,44 223,70' opacity='.12'/><rect x='60' y='150' width='10' height='10' opacity='.12'/><polygon points='150,20 166,20 158,36' opacity='.1'/></g></svg>")}
-#units::after,#work::after,.why::after,#team::after{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><g fill='%230b1c2e'><rect x='24' y='36' width='30' height='30' rx='3' opacity='.07'/><rect x='176' y='104' width='16' height='16' rx='2' opacity='.06'/><polygon points='96,186 118,224 74,224' opacity='.07'/></g><g fill='%23b8933c'><polygon points='210,44 236,44 223,70' opacity='.12'/><rect x='60' y='150' width='10' height='10' opacity='.1'/><polygon points='150,20 166,20 158,36' opacity='.09'/></g></svg>")}
+#about::after,#services::after,.why::after,#hours::after{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><g fill='%23f3d98f'><rect x='24' y='36' width='30' height='30' rx='3' opacity='.16'/><rect x='176' y='104' width='16' height='16' rx='2' opacity='.13'/><polygon points='96,186 118,224 74,224' opacity='.15'/><polygon points='210,44 236,44 223,70' opacity='.12'/><rect x='60' y='150' width='10' height='10' opacity='.12'/><polygon points='150,20 166,20 158,36' opacity='.1'/></g></svg>")}
+#units::after,#work::after,#team::after{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><g fill='%230b1c2e'><rect x='24' y='36' width='30' height='30' rx='3' opacity='.07'/><rect x='176' y='104' width='16' height='16' rx='2' opacity='.06'/><polygon points='96,186 118,224 74,224' opacity='.07'/></g><g fill='%23b8933c'><polygon points='210,44 236,44 223,70' opacity='.12'/><rect x='60' y='150' width='10' height='10' opacity='.1'/><polygon points='150,20 166,20 158,36' opacity='.09'/></g></svg>")}
 @keyframes decoFloat{from{background-position:0 0}to{background-position:70px 110px}}
 @media (prefers-reduced-motion: reduce){#about::after,#services::after,#hours::after,#units::after,#work::after,.why::after,#team::after{animation:none}}
+/* كروت قسم ليه تتعامل مع العربي على الخلفية الكحلي */
+.why .card{background:rgba(255,255,255,.06)!important;border:1px solid rgba(243,217,143,.20)!important;box-shadow:0 22px 46px -32px rgba(0,0,0,.6)!important}
+.why .card .num{background:rgba(243,217,143,.14)!important;border-color:rgba(243,217,143,.45)!important;color:#f3d98f!important}
 /* تفاصيل فخمة: حدود ذهبية رقيقة وظلال ناعمة */
-#about,#services,#hours{box-shadow:inset 0 1px 0 rgba(243,217,143,.18)}
-#units h2,#work h2,.why h2,#team h2{color:#0b1c2e!important}
-#units p,#work p,.why p,#team p{color:#3c4a58!important}
-#units .eyebrow,#work .eyebrow,.why .eyebrow,#team .eyebrow{color:#a8802f!important}
+#about,#services,.why,#hours{box-shadow:inset 0 1px 0 rgba(243,217,143,.18)}
+#units h2,#work h2,#team h2{color:#0b1c2e!important}
+#units p,#work p,#team p{color:#3c4a58!important}
+#units .eyebrow,#work .eyebrow,#team .eyebrow{color:#a8802f!important}
 #work h3,#team b,#team .team-name{color:#0b1c2e!important}
 #work .area p,#team small{color:#3c4a58!important}
 #work a{color:#a8802f!important}
-#about h2,#services h2,#hours h2{color:#fff!important}
-#about p,#services p,#hours p,#about li{color:#c9d3de!important}
-#about .eyebrow,#services .eyebrow,#hours .eyebrow{color:#f3d98f!important}
-#units .unit,#work .area,.why .card,#team .team-person{background:#fff!important;border:1px solid rgba(11,28,46,.08)!important;box-shadow:0 18px 40px -30px rgba(11,28,46,.35)!important}
-.why .card h3,.why .card b{color:#0b1c2e!important}
-.why .card p{color:#3c4a58!important}
+#about h2,#services h2,.why h2,#hours h2{color:#fff!important}
+#about p,#services p,.why p,#hours p,#about li{color:#c9d3de!important}
+#about .eyebrow,#services .eyebrow,.why .eyebrow,#hours .eyebrow{color:#f3d98f!important}
+#units .unit,#work .area,#team .team-person{background:#fff!important;border:1px solid rgba(11,28,46,.08)!important;box-shadow:0 18px 40px -30px rgba(11,28,46,.35)!important}
+.why .card h3,.why .card b{color:#fff!important}
+.why .card p{color:#c9d3de!important}
 #team .team-avatar{border:2px solid rgba(184,147,60,.55)!important;box-shadow:0 10px 24px -16px rgba(11,28,46,.45)}
 #units .chip{background:#fff!important;color:#0b1c2e!important;border-color:rgba(11,28,46,.12)!important}
 #units .chip[aria-selected="true"]{background:linear-gradient(135deg,#e2bd63,#c49a3f)!important;color:#1b1405!important;border-color:transparent!important}
