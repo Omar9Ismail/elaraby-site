@@ -605,6 +605,7 @@ function renderTeamList(){
     return '<li class="item">' +
       (p.photo ? '<img src="' + esc(p.photo) + '" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:50%">' : '') +
       '<span class="grow"><b>' + esc(p.name || "") + '</b><small>' + esc(p.role || "") + (p.phone ? ' · ' + esc(p.phone) : '') + (p.whatsapp ? ' · واتساب: ' + esc(p.whatsapp) : '') + '</small></span>' +
+      '<button class="btn btn-line btn-sm" data-edit-team="' + i + '" type="button">تعديل</button>' +
       '<button class="btn btn-danger btn-sm" data-del-team="' + i + '" type="button">حذف</button></li>';
   }).join("");
 }
@@ -626,21 +627,47 @@ $("addTeam").addEventListener("click", async function(){
   const msg = $("teamMsg");
   const name = $("tName").value.trim();
   if(!name){ show(msg, "اكتب الاسم الأول", "bad"); return; }
-  if(!teamPhoto){ show(msg, "ارفع صورة الأول", "bad"); return; }
+  const isEdit = editingTeam >= 0 && state.team[editingTeam];
+  if(!teamPhoto && !isEdit){ show(msg, "ارفع صورة الأول", "bad"); return; }
+  if(!teamPhoto && isEdit && !state.team[editingTeam].photo){ show(msg, "ارفع صورة الأول", "bad"); return; }
   const phone = $("tPhone").value.trim();
   const whats = $("tWhats").value.trim();
   if(phone && phone.replace(/[^0-9]/g, "").length < 8){ show(msg, "رقم التليفون مش مظبوط", "bad"); return; }
   if(whats && whats.replace(/[^0-9]/g, "").length < 8){ show(msg, "رقم الواتساب مش مظبوط", "bad"); return; }
-  state.team.push({name: name, role: $("tRole").value.trim(), phone: phone, whatsapp: whats, photo: teamPhoto});
+  const rec = {name: name, role: $("tRole").value.trim(), phone: phone, whatsapp: whats, photo: teamPhoto || (isEdit ? state.team[editingTeam].photo : "")};
+  let prev = null;
+  if(isEdit){ prev = state.team[editingTeam]; state.team[editingTeam] = rec; }
+  else { state.team.push(rec); }
   try {
     await saveContent();
     $("tName").value = ""; $("tRole").value = ""; $("tPhone").value = ""; $("tWhats").value = ""; teamPhoto = ""; $("tThumb").innerHTML = "";
+    editingTeam = -1; $("addTeam").textContent = "إضافة للفريق";
     renderTeamList();
-    show(msg, "تمت الإضافة", "ok");
+    show(msg, isEdit ? "تم حفظ التعديل" : "تمت الإضافة", "ok");
   } catch(err){
-    state.team.pop();
+    if(isEdit) state.team[editingTeam] = prev; else state.team.pop();
     show(msg, err.message, "bad");
   }
+});
+
+let editingTeam = -1;
+
+$("teamList").addEventListener("click", function(e){
+  const b = e.target.closest("[data-edit-team]");
+  if(!b) return;
+  const i = parseInt(b.getAttribute("data-edit-team"), 10);
+  const m = state.team[i];
+  if(!m) return;
+  editingTeam = i;
+  $("tName").value = m.name || "";
+  $("tRole").value = m.role || "";
+  $("tPhone").value = m.phone || "";
+  $("tWhats").value = m.whatsapp || "";
+  teamPhoto = "";
+  $("tThumb").innerHTML = m.photo ? '<div class="thumb"><img src="' + esc(m.photo) + '" alt=""></div>' : "";
+  $("addTeam").textContent = "حفظ التعديل";
+  show($("teamMsg"), "بتعدّل بيانات " + (m.name || "العضو") + " — الصورة اختيارية", "info");
+  $("tName").scrollIntoView({behavior:"smooth", block:"center"});
 });
 
 $("teamList").addEventListener("click", async function(e){
@@ -649,6 +676,7 @@ $("teamList").addEventListener("click", async function(e){
   const i = parseInt(b.getAttribute("data-del-team"), 10);
   if(!confirm("تحذف " + (state.team[i].name || "الشخص ده") + " من الفريق؟")) return;
   const removed = state.team.splice(i, 1)[0];
+  editingTeam = -1; if($("addTeam")) $("addTeam").textContent = "إضافة للفريق";
   try {
     await saveContent();
     renderTeamList();
