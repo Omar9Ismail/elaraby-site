@@ -771,10 +771,6 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 <style id="v69">
 /* ===== v69 ===== */
 /* 1) hero logo: remove the gold aura completely, keep logo crisp */
-.logo-aura{display:none!important;animation:none!important;background:none!important}
-.logo-wrap{transform:none!important}
-.hero-logo,.logo-wrap .hero-logo{filter:none!important;-webkit-filter:none!important;image-rendering:auto!important;will-change:auto!important;backface-visibility:visible}
-.logo-wrap{will-change:auto!important}
 .brand img,.site-footer img{filter:none!important;image-rendering:auto!important}
 
 /* 2) services: flat navy, no halo behind the text, sharper type */
@@ -2085,8 +2081,6 @@ hero.addEventListener("pointerleave",function(){ w.style.transform=""; a.style.s
 <script id="v69js">
 (function(){
   /* الهالة الذهبية حوالين اللوجو: تتشال نهائيا */
-  document.querySelectorAll('.logo-aura').forEach(function(e){ e.remove(); });
-  var lw=document.querySelector('.logo-wrap'); if(lw){ lw.style.transform=''; }
 
   var c=document.querySelector('#services .cards.three'); if(!c) return;
   var cards=[].slice.call(c.querySelectorAll('.card')); if(cards.length<2) return;
@@ -2131,7 +2125,7 @@ hero.addEventListener("pointerleave",function(){ w.style.transform=""; a.style.s
   render(); setTimeout(render,200);
 })();
 </script>
-<style id="v69b">@media(min-width:900px) and (max-width:1199px){.header-reg{display:none!important}.en .brand-name small{display:none}}.hero-logo,.logo-wrap .hero-logo{animation:none!important;transform:none!important}.logo-wrap{width:250px!important;max-width:68%!important}@media(min-width:900px){.logo-wrap{width:290px!important}}.header-reg{display:none}@media(min-width:900px){.header-reg{display:inline-flex}.nav{gap:16px}.nav a{white-space:nowrap;font-size:14px}.header-in{gap:10px}.header-reg{padding:8px 14px;white-space:nowrap}.en .brand-name{white-space:normal;max-width:150px;font-size:14.5px;line-height:1.2;flex:0 0 auto}.en .brand-name small{display:none}.en .nav{gap:13px}.en .nav a{font-size:13.5px}}</style>
+<style id="v69b">@media(min-width:900px) and (max-width:1199px){.header-reg{display:none!important}.en .brand-name small{display:none}}.header-reg{display:none}@media(min-width:900px){.header-reg{display:inline-flex}.nav{gap:16px}.nav a{white-space:nowrap;font-size:14px}.header-in{gap:10px}.header-reg{padding:8px 14px;white-space:nowrap}.en .brand-name{white-space:normal;max-width:150px;font-size:14.5px;line-height:1.2;flex:0 0 auto}.en .brand-name small{display:none}.en .nav{gap:13px}.en .nav a{font-size:13.5px}}</style>
 <script id="v69bjs">(function(){function go(e){if(window.__openIm){e.preventDefault();window.__openIm(e)}}
 document.querySelectorAll('.hero-actions a[href="/register/"],.header-reg').forEach(function(a){a.addEventListener("click",go)})})();</script>
 </body>
