@@ -229,6 +229,15 @@ const AUTH_URL = "https://identitytoolkit.googleapis.com/v1/accounts:signInWithP
 let idToken = null;
 let currentEmail = "";
 let state = { villages: [], chalets: [], texts: {}, team: [] };
+let contentState = "pending";
+/* الفريق الحالي على الموقع — بنعرضه هنا لحد ما يتحفظ في قاعدة البيانات */
+const TEAM_DEFAULTS = [
+  {name: "ملك مجدي",  role: "مسؤول مبيعات", photo: "8-team-malak.jpg"},
+  {name: "ميادة فوزي", role: "مسؤول مبيعات", photo: "9-team-mayada.jpg"},
+  {name: "جرجس وجيه", role: "مسؤول مبيعات", photo: "10-team-girgis.jpg"},
+  {name: "روان محمد", role: "مسؤول مبيعات", photo: "11-team-rawan.jpg"},
+  {name: "أفنان أحمد", role: "مسؤول مبيعات", photo: "12-team-afnan.jpg"}
+];
 let pendingPhotos = [];
 let busy = false;
 
@@ -286,6 +295,7 @@ async function loadContent(){
 /* ================= حفظ المحتوى ================= */
 async function saveContent(){
   if(!idToken) throw new Error("محتاج تسجيل دخول تاني");
+  if(contentState === "pending") throw new Error("لسه بيحمّل المحتوى، استنى ثانية وجرب تاني");
   const body = {fields: jsToFields({villages: state.villages, chalets: state.chalets, texts: state.texts, team: state.team})};
   const mask = "updateMask.fieldPaths=villages&updateMask.fieldPaths=chalets&updateMask.fieldPaths=texts&updateMask.fieldPaths=team";
   const res = await fetch(FS_BASE + "?" + mask, {
@@ -350,9 +360,12 @@ async function enterApp(){
   $("signOut").classList.remove("hide");
   try {
     await loadContent();
+    contentState = "ok";
   } catch(err){
+    contentState = "failed";
     show($("listMsg"), err.message, "bad");
   }
+  if(!state.team.length){ state.team = TEAM_DEFAULTS.map(function(p){ return Object.assign({}, p); }); }
   renderVillages();
   renderChalets();
   renderTexts();
@@ -603,7 +616,7 @@ function renderTeamList(){
   }
   box.innerHTML = state.team.map(function(p, i){
     return '<li class="item">' +
-      (p.photo ? '<img src="' + esc(p.photo) + '" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:50%">' : '') +
+      (p.photo ? '<img src="' + esc(/^https?:/.test(p.photo) ? p.photo : '/' + p.photo) + '" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:50%">' : '') +
       '<span class="grow"><b>' + esc(p.name || "") + '</b><small>' + esc(p.role || "") + (p.phone ? ' · ' + esc(p.phone) : '') + (p.whatsapp ? ' · واتساب: ' + esc(p.whatsapp) : '') + '</small></span>' +
       '<button class="btn btn-line btn-sm" data-edit-team="' + i + '" type="button">تعديل</button>' +
       '<button class="btn btn-danger btn-sm" data-del-team="' + i + '" type="button">حذف</button></li>';
