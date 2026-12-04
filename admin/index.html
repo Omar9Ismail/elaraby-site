@@ -124,6 +124,10 @@ input:focus,select:focus{outline:2px solid rgba(217,179,86,.55);border-color:var
       <div><label for="tName">الاسم</label><input type="text" id="tName" placeholder="مثال: أحمد العربي"></div>
       <div><label for="tRole">الدور</label><input type="text" id="tRole" placeholder="مثال: مدير المبيعات"></div>
     </div>
+    <div class="row two">
+      <div><label for="tPhone">رقم التليفون</label><input type="tel" id="tPhone" placeholder="مثال: 01064064045"></div>
+      <div><label for="tWhats">رقم الواتساب (لو مختلف)</label><input type="tel" id="tWhats" placeholder="سيبه فاضي لو هو نفس الرقم"></div>
+    </div>
     <label for="tPhoto">الصورة</label>
     <input type="file" id="tPhoto" accept="image/jpeg,image/png,image/webp">
     <div class="thumbs" id="tThumb"></div>
@@ -387,7 +391,7 @@ function renderTeamList(){
   box.innerHTML = state.team.map(function(p, i){
     return '<li class="item">' +
       (p.photo ? '<img src="' + esc(p.photo) + '" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:50%">' : '') +
-      '<span class="grow"><b>' + esc(p.name || "") + '</b><small>' + esc(p.role || "") + '</small></span>' +
+      '<span class="grow"><b>' + esc(p.name || "") + '</b><small>' + esc(p.role || "") + (p.phone ? ' · ' + esc(p.phone) : '') + (p.whatsapp ? ' · واتساب: ' + esc(p.whatsapp) : '') + '</small></span>' +
       '<button class="btn btn-danger btn-sm" data-del-team="' + i + '" type="button">حذف</button></li>';
   }).join("");
 }
@@ -410,10 +414,14 @@ $("addTeam").addEventListener("click", async function(){
   const name = $("tName").value.trim();
   if(!name){ show(msg, "اكتب الاسم الأول", "bad"); return; }
   if(!teamPhoto){ show(msg, "ارفع صورة الأول", "bad"); return; }
-  state.team.push({name: name, role: $("tRole").value.trim(), photo: teamPhoto});
+  const phone = $("tPhone").value.trim();
+  const whats = $("tWhats").value.trim();
+  if(phone && phone.replace(/[^0-9]/g, "").length < 8){ show(msg, "رقم التليفون مش مظبوط", "bad"); return; }
+  if(whats && whats.replace(/[^0-9]/g, "").length < 8){ show(msg, "رقم الواتساب مش مظبوط", "bad"); return; }
+  state.team.push({name: name, role: $("tRole").value.trim(), phone: phone, whatsapp: whats, photo: teamPhoto});
   try {
     await saveContent();
-    $("tName").value = ""; $("tRole").value = ""; teamPhoto = ""; $("tThumb").innerHTML = "";
+    $("tName").value = ""; $("tRole").value = ""; $("tPhone").value = ""; $("tWhats").value = ""; teamPhoto = ""; $("tThumb").innerHTML = "";
     renderTeamList();
     show(msg, "تمت الإضافة", "ok");
   } catch(err){
