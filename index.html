@@ -318,6 +318,9 @@ p{margin:0}
 .contact-card b{display:block; font-size:15px; color:var(--ink)}
 .contact-card small{display:block; font-size:13px; color:var(--muted); margin-top:2px; word-break:break-word; direction:ltr; unicode-bidi:isolate; text-align:right}
 .contact-card small + small{color:var(--ink); font-weight:600}
+.contact-card .phones{display:block}
+.contact-card .tel{display:block; font-size:15px; font-weight:800; color:var(--ink); text-decoration:none; direction:ltr; unicode-bidi:isolate; text-align:right; margin-top:4px; letter-spacing:.2px}
+.contact-card .tel:hover{color:var(--gold-3)}
 @media(max-width:759px){.contact-grid{grid-template-columns:1fr 1fr; gap:10px}.contact-card{padding:12px}.contact-card b{font-size:13.5px}.contact-card small{font-size:12px}.contact-grid>.contact-card:last-child{grid-column:1/-1}}
 @media(min-width:760px){.contact-grid{grid-template-columns:1fr 1fr}}
 
@@ -813,12 +816,12 @@ p{margin:0}
           </span>
           <span><b>واتساب</b><small data-ph="whatsapp" dir="ltr">[ضيف رقم الواتساب هنا]</small></span>
         </a>
-        <a class="contact-card reveal" data-fill="phone1" href="#" style="--d:80ms">
+        <div class="contact-card reveal" style="--d:80ms">
           <span class="ico">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3Z"/></svg>
           </span>
-          <span><b>تليفون</b><small data-ph="phone1" dir="ltr">[ضيف رقم التليفون هنا]</small><small data-ph="phone2" dir="ltr" style="margin-top:2px">[ضيف رقم تليفون تاني هنا]</small></span>
-        </a>
+          <span class="phones"><b>تليفون</b><a class="tel" data-ph="phone1" href="tel:+201064064045" dir="ltr">0106 406 4045</a><a class="tel" data-ph="phone2" href="tel:+201015001100" dir="ltr">0101 500 1100</a></span>
+        </div>
         <div class="contact-card reveal" style="--d:160ms">
           <span class="ico">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -940,8 +943,14 @@ const FIREBASE = {
     return d;
   }
   const wa = document.querySelector('[data-ph="whatsapp"]'); if(wa) wa.textContent = local(CONTACT.whatsapp);
-  const p1 = document.querySelector('[data-ph="phone1"]'); if(p1) p1.textContent = local(CONTACT.phone1);
-  const p2 = document.querySelector('[data-ph="phone2"]'); if(p2){ p2.textContent = local(CONTACT.phone2); p2.classList.remove("todo"); }
+  function setTel(el, raw){
+    if(!el) return;
+    el.textContent = local(raw);
+    el.classList.remove("todo");
+    if(el.tagName === "A") el.setAttribute("href", "tel:+" + String(raw || "").replace(/[^0-9]/g, "").replace(/^00/, ""));
+  }
+  setTel(document.querySelector('[data-ph="phone1"]'), CONTACT.phone1);
+  setTel(document.querySelector('[data-ph="phone2"]'), CONTACT.phone2);
 })();
 
 /* ---------- (ب) جلب محتوى الشاليهات من Firestore (مرة واحدة + كاش) ---------- */
