@@ -344,6 +344,19 @@ p{margin:0}
 .foot-contact .foot-addr span{direction:rtl}
 .foot-contact svg{width:17px; height:17px; flex:0 0 auto; color:var(--gold-2)}
 .foot-contact a:hover{color:var(--gold-2)}
+@media(max-width:600px){
+  .site-footer{padding:18px 0 10px}
+  .footer-in{gap:10px; padding:0 16px}
+  .footer-brand{gap:8px}
+  .footer-brand img{width:34px; height:34px}
+  .footer-brand b{font-size:15px}
+  .footer-links{gap:6px 14px; font-size:12.5px; grid-template-columns:repeat(3,auto); justify-content:center; row-gap:4px}
+  .foot-contact{grid-template-columns:1fr auto; gap:6px 12px; max-width:100%; padding:10px 0 4px; align-items:center}
+  .foot-contact a, .foot-contact .foot-addr{font-size:12.5px; gap:6px}
+  .foot-contact svg{width:15px; height:15px}
+  .foot-contact .foot-addr{grid-column:1 / -1}
+  .copy{font-size:11.5px; padding-top:8px; margin-top:2px}
+}
 .site-footer{padding-bottom:22px}
 .copy{font-size:12.5px; color:#748498; border-top:1px solid rgba(255,255,255,.08); padding-top:18px; width:100%}
 
@@ -544,11 +557,11 @@ p{margin:0}
       <span class="brand-name">العربي للاستثمار العقاري<small>التسويق العقاري والسياحي</small></span>
     </a>
     <nav class="nav" aria-label="القائمة الرئيسية">
-      <a href="#about">عن الشركة</a>
-      <a href="#chalets">شاليهات للبيع</a>
-      <a href="#services">خدماتنا</a>
-      <a href="#work">سابقة الأعمال</a>
-      <a href="#contact">تواصل</a>
+      <a href="#about" data-t="nav_about">عن الشركة</a>
+      <a href="#chalets" data-t="nav_chalets">شاليهات للبيع</a>
+      <a href="#services" data-t="nav_services">خدماتنا</a>
+      <a href="#work" data-t="nav_work">سابقة الأعمال</a>
+      <a href="#contact" data-t="nav_contact">تواصل</a>
     </nav>
     <a class="btn btn-gold btn-sm header-cta" data-fill="whatsapp" href="#contact">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.55 3.75 1.5 5.28L2 22l5-1.62a9.8 9.8 0 0 0 5.04 1.38c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm0 17.9c-1.6 0-3.1-.44-4.38-1.2l-.31-.19-3.1 1 .95-3.02-.2-.32a7.98 7.98 0 0 1-1.24-4.3c0-4.42 3.6-8.02 8.02-8.02s8.02 3.6 8.02 8.02-3.6 8.03-8.02 8.03Zm4.5-5.9c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.32-.74-1.8-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28Z"/></svg>
@@ -564,18 +577,18 @@ p{margin:0}
     <div class="wrap hero-in">
       <div class="hero-copy">
         <img class="hero-logo fade" src="2-logo.png" alt="شركة العربي للتسويق العقاري والسياحي" width="200" height="201">
-        <div class="fade d1"><span class="kicker">التسويق العقاري والسياحي</span></div>
+        <div class="fade d1"><span class="kicker" data-t="hero_kicker">التسويق العقاري والسياحي</span></div>
         <h1 class="fade d2">العربي <span>للاستثمار العقاري</span></h1>
-        <p class="hero-lead fade d3">
+        <p class="hero-lead fade d3" data-t="hero_lead">
           إيجار شاليهات في القرى السياحية، وبيع وشراء وحدات في السخنة والسويس والقاهرة.
           من أول المعاينة حتى التسليم، تتعامل مع فريق واحد.
         </p>
         <div class="hero-actions fade d4">
           <a class="btn btn-gold" href="/register/">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-            سجّل رقمك
+            <span data-t="cta_register">سجّل رقمك</span>
           </a>
-          <a class="btn btn-ghost" href="#chalets">استعرض الشاليهات</a>
+          <a class="btn btn-ghost" href="#chalets"><span data-t="cta_browse">استعرض الشاليهات</span></a>
         </div>
         <div class="areas-line fade d4">
           <span>العين السخنة</span><span>السويس</span><span>القاهرة</span>
@@ -624,8 +637,8 @@ p{margin:0}
 
         <div class="gallery reveal" id="chalets" style="--d:120ms">
           <div class="eyebrow">شاليهات للبيع</div>
-          <h2 style="margin-bottom:6px">صور من وحداتنا</h2>
-          <p style="color:var(--muted); font-size:14.5px; margin-bottom:18px">
+          <h2 style="margin-bottom:6px" data-t="gallery_h2">صور من وحداتنا</h2>
+          <p style="color:var(--muted); font-size:14.5px; margin-bottom:18px" data-t="gallery_p">
             للاستفسار عن أي وحدة، تواصل معنا على واتساب.
           </p>
 
@@ -780,13 +793,13 @@ p{margin:0}
     <div class="wrap">
       <div class="section-head center reveal">
         <div class="eyebrow">فريقنا</div>
-        <h2>تعرّف على فريق المبيعات</h2>
-        <p>فريق مبيعات متكامل يتابع معك خطوة بخطوة: يشرح تفاصيل الوحدة، ويرتب المعاينة، ويواكب إجراءات التعاقد حتى التسليم.</p>
+        <h2 data-t="team_h2">تعرّف على فريق المبيعات</h2>
+        <p data-t="team_p">فريق مبيعات متكامل يتابع معك خطوة بخطوة: يشرح تفاصيل الوحدة، ويرتب المعاينة، ويواكب إجراءات التعاقد حتى التسليم.</p>
       </div>
       <div class="team-rail reveal">
         <div class="team-track" id="teamTrack"></div>
       </div>
-      <p class="team-desc reveal" style="--d:120ms">كل عضو في الفريق مسؤول عن متابعة طلبك من أول استفسار حتى إتمام الإجراء، ويمكنك التواصل معه مباشرة على رقم المكتب أو عبر واتساب.</p>
+      <p class="team-desc reveal" style="--d:120ms" data-t="team_desc">كل عضو في الفريق مسؤول عن متابعة طلبك من أول استفسار حتى إتمام الإجراء، ويمكنك التواصل معه مباشرة على رقم المكتب أو عبر واتساب.</p>
     </div>
   </section>
 
@@ -795,7 +808,7 @@ p{margin:0}
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow">مواعيد العمل</div>
-        <h2>متى تجدنا</h2>
+        <h2 data-t="hours_h2">متى تجدنا</h2>
       </div>
       <div class="hours-card reveal">
         <div class="hours-row"><b data-t="hours1_d">السبت – الخميس</b><span data-t="hours1_t">من 12 ظهرًا حتى 8 مساءً</span></div>
@@ -812,14 +825,14 @@ p{margin:0}
   <div class="wrap footer-in">
     <div class="footer-brand">
       <img src="2-logo.png" alt="العربي للاستثمار العقاري" width="42" height="42">
-      <b>العربي للاستثمار العقاري</b>
+      <b data-t="foot_brand">العربي للاستثمار العقاري</b>
     </div>
     <nav class="footer-links" aria-label="روابط الفوتر">
-      <a href="#about">عن الشركة</a>
-      <a href="#chalets">شاليهات للبيع</a>
-      <a href="#services">خدماتنا</a>
-      <a href="#work">سابقة الأعمال</a>
-      <a href="#contact">تواصل</a>
+      <a href="#about" data-t="fnav_about">عن الشركة</a>
+      <a href="#chalets" data-t="fnav_chalets">شاليهات للبيع</a>
+      <a href="#services" data-t="fnav_services">خدماتنا</a>
+      <a href="#work" data-t="fnav_work">سابقة الأعمال</a>
+      <a href="#contact" data-t="fnav_contact">تواصل</a>
     </nav>
     <div class="foot-contact">
       <a href="https://wa.me/201064064045" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.55 3.75 1.5 5.28L2 22l5-1.62a9.8 9.8 0 0 0 5.04 1.38c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm0 17.9c-1.6 0-3.1-.44-4.38-1.2l-.31-.19-3.1 1 .95-3.02-.2-.32a7.98 7.98 0 0 1-1.24-4.3c0-4.42 3.6-8.02 8.02-8.02s8.02 3.6 8.02 8.02-3.6 8.03-8.02 8.03Zm4.5-5.9c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.32-.74-1.8-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28Z"/></svg><span data-ph="whatsapp">0106 406 4045</span></a>
@@ -827,19 +840,19 @@ p{margin:0}
             <a class="fb-row" id="footFb" data-fill="facebook" href="https://www.facebook.com/Elaraby.estate" target="_blank" rel="noopener" aria-label="صفحة فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.9h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg><span data-ph="facebook">facebook.com/Elaraby.estate</span></a>
       <div class="foot-addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-fill="address">الملاحة الجديدة، السويس، شارع النصر للملابس</span></div>
     </div>
-    <div class="copy">© <span id="year">2026</span> العربي للاستثمار العقاري. جميع الحقوق محفوظة.</div>
+    <div class="copy">© <span id="year">2026</span> <span data-t="foot_copy">العربي للاستثمار العقاري. جميع الحقوق محفوظة.</span></div>
   </div>
 </footer>
 
 <a class="fab" id="fab" href="https://wa.me/201064064045" target="_blank" rel="noopener" aria-label="تواصل على واتساب">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.55 3.75 1.5 5.28L2 22l5-1.62a9.8 9.8 0 0 0 5.04 1.38c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm0 17.9c-1.6 0-3.1-.44-4.38-1.2l-.31-.19-3.1 1 .95-3.02-.2-.32a7.98 7.98 0 0 1-1.24-4.3c0-4.42 3.6-8.02 8.02-8.02s8.02 3.6 8.02 8.02-3.6 8.03-8.02 8.03Zm4.5-5.9c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.32-.74-1.8-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28Z"/></svg>
-  <span class="fab-t">واتساب</span>
+  <span class="fab-t" data-t="fab_wa">واتساب</span>
 </a>
 
 <div class="fab-interest-wrap" id="fabInterestWrap">
   <a class="fab fab-interest" id="fabInterest" href="/register/" draggable="false" aria-label="سجل اهتمامك">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-    <span class="fab-t">سجل اهتمامك</span>
+    <span class="fab-t" data-t="fab_interest">سجل اهتمامك</span>
   </a>
   <button type="button" class="fab-x" id="fabX" aria-label="إغلاق">&#215;</button>
 </div>
