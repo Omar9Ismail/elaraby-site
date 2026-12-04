@@ -505,6 +505,11 @@ p{margin:0}
 .team-person b{display:block; font-size:15px; color:var(--ink)}
 .team-person small{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
 @media (prefers-reduced-motion: reduce){ .team-track{animation:none; flex-wrap:wrap; justify-content:center} }
+.team-person{animation:teamIn .65s cubic-bezier(.2,.7,.3,1) both; animation-delay:calc(var(--i,0) * 100ms)}
+@keyframes teamIn{from{opacity:0; transform:translateY(16px) scale(.96)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){ .team-person{animation:none} }
+.team-desc{max-width:660px; margin:18px auto 0; text-align:center; color:var(--muted); font-size:14.5px; line-height:1.95}
+.fab.fab-off{transform:translateY(200%) !important; opacity:0; pointer-events:none}
 
 </style>
 </head>
@@ -734,13 +739,13 @@ p{margin:0}
     <div class="wrap">
       <div class="section-head center reveal">
         <div class="eyebrow">فريقنا</div>
-        <h2>الناس اللي بتشتغل معاك</h2>
-        <p>فريق المبيعات اللي بيتابع معاك من أول سؤال لحد التسليم.</p>
-        <div id="teamNote" hidden><span class="team-note">بيانات تجريبية مؤقتة - تتحدث بأسماء الفريق الحقيقية</span></div>
+        <h2>تعرّف على فريق المبيعات</h2>
+        <p>فريق مبيعات متكامل يتابع معك خطوة بخطوة: يشرح تفاصيل الوحدة، ويرتب المعاينة، ويواكب إجراءات التعاقد حتى التسليم.</p>
       </div>
       <div class="team-rail reveal">
         <div class="team-track" id="teamTrack"></div>
       </div>
+      <p class="team-desc reveal" style="--d:120ms">كل عضو في الفريق مسؤول عن متابعة طلبك من أول استفسار حتى إتمام الإجراء، ويمكنك التواصل معه مباشرة على رقم المكتب أو عبر واتساب.</p>
     </div>
   </section>
 
@@ -844,7 +849,7 @@ p{margin:0}
       <a href="#work">سابقة الأعمال</a>
       <a href="#contact">تواصل</a>
     </nav>
-    <div class="copy">© <span id="year">2026</span> العربي للاستثمار العقاري. جميع الحقوق محفوظة.</div>
+    <div class="copy">© <span id="year">2026</span> العربي للتسويق العقاري. جميع الحقوق محفوظة.</div>
   </div>
 </footer>
 
@@ -954,18 +959,18 @@ function fsValue(v){
   return null;
 }
 /* فريقنا */
-const PLACEHOLDER_TEAM = [
-  {name: "اسم الموظف ١", role: "فريق المبيعات", placeholder: true},
-  {name: "اسم الموظف ٢", role: "فريق المبيعات", placeholder: true},
-  {name: "اسم الموظف ٣", role: "فريق المبيعات", placeholder: true},
-  {name: "اسم الموظف ٤", role: "فريق المبيعات", placeholder: true},
-  {name: "اسم الموظف ٥", role: "فريق المبيعات", placeholder: true}
+const TEAM_FALLBACK = [
+  {name: "ملك مجدي",  role: "سيلز", photo: "8-team-malak.jpg"},
+  {name: "ميادة فوزي", role: "سيلز", photo: "9-team-mayada.jpg"},
+  {name: "جرجس وجيه", role: "سيلز", photo: "10-team-girgis.jpg"},
+  {name: "روان محمد", role: "سيلز", photo: "11-team-rawan.jpg"},
+  {name: "أفنان أحمد", role: "سيلز", photo: "12-team-afnan.jpg"}
 ];
 function renderTeam(team){
   const sec = document.getElementById("team"), track = document.getElementById("teamTrack");
   if(!sec || !track) return;
-  const list = (team || []).filter(function(p){ return p && (p.name || p.photo); });
-  if(!list.length){ sec.hidden = true; track.innerHTML = ""; return; }
+  let list = (team || []).filter(function(p){ return p && (p.name || p.photo); });
+  if(!list.length) list = TEAM_FALLBACK;
   sec.hidden = false;
   const waIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.55 3.75 1.5 5.28L2 22l5-1.62a9.8 9.8 0 0 0 5.04 1.38c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm0 17.9c-1.6 0-3.1-.44-4.38-1.2l-.31-.19-3.1 1 .95-3.02-.2-.32a7.98 7.98 0 0 1-1.24-4.3c0-4.42 3.6-8.02 8.02-8.02s8.02 3.6 8.02 8.02-3.6 8.03-8.02 8.03Z"/></svg>';
   function waNumber(v){
@@ -975,8 +980,8 @@ function renderTeam(team){
     if(d.length === 10 && d.charAt(0) === "1") d = "20" + d;
     return d;
   }
-  const one = list.map(function(p){
-    const initial = p.placeholder ? String((p.name || "").replace(/[^0-9٠-٩]/g, "") || "•") : "";
+  const one = list.map(function(p, i){
+    const initial = "";
     const img = p.photo
       ? '<img class="team-avatar" src="' + p.photo + '" alt="' + (p.name || "") + '" loading="lazy" decoding="async">'
       : (p.placeholder ? '<div class="team-avatar initials">' + initial + '</div>' : '<div class="team-avatar"></div>');
@@ -986,7 +991,7 @@ function renderTeam(team){
     const waHtml = wa.length >= 8
       ? '<a class="team-wa" href="https://wa.me/' + wa + '" target="_blank" rel="noopener" aria-label="واتساب ' + (p.name || "") + '">' + waIcon + ' واتساب</a>'
       : '';
-    return '<div class="team-person">' + img + '<b>' + (p.name || "") + '</b>' + (p.role ? '<small>' + p.role + '</small>' : '') + phoneHtml + waHtml + '</div>';
+    return '<div class="team-person" style="--i:' + i + '">' + img + '<b>' + (p.name || "") + '</b>' + (p.role ? '<small>' + p.role + '</small>' : '') + phoneHtml + waHtml + '</div>';
   }).join("");
   track.innerHTML = one + one;
   track.style.animationDuration = Math.max(20, list.length * 7) + "s";
@@ -1036,7 +1041,7 @@ function fetchContent(){
     const fields = (doc && doc.fields) || {};
     applyTexts(fsValue(fields.texts));
     const teamVal = fsValue(fields.team);
-    if(Array.isArray(teamVal)) renderTeam(teamVal);
+    if(Array.isArray(teamVal) && teamVal.length) renderTeam(teamVal);
     const chalets = fsValue(fields.chalets) || [];
     const items = [];
     chalets.forEach(function(c){
@@ -1119,6 +1124,8 @@ track.addEventListener("scroll", function(){
 document.addEventListener("visibilitychange", function(){ if(document.hidden) stopAuto(); else startAuto(); });
 
 /* أول رسم: من الكاش فورًا، وبعدين نجيب الجديد في الخلفية */
+renderTeam(TEAM_FALLBACK);
+
 (function initGallery(){
   const cached = fromCache();
   if(cached && cached.length){ window.__elarabyItems = cached; render(cached); }
@@ -1332,6 +1339,19 @@ function flattenLocal(){
 })();
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- (هـ-3) إخفاء الأزرار العائمة فوق قسم الفريق ---------- */
+(function fabTeamGuard(){
+  const team = document.getElementById("team");
+  const fabs = [document.getElementById("fab"), document.getElementById("fabInterest")].filter(Boolean);
+  if(!team || !fabs.length || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      fabs.forEach(function(f){ f.classList.toggle("fab-off", en.isIntersecting); });
+    });
+  }, {threshold:0.08});
+  io.observe(team);
+})();
 
 /* ---------- (هـ-2) الزر العائم "سجل اهتمامك" ---------- */
 (function fabInterest(){
