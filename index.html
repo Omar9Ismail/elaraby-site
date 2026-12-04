@@ -699,6 +699,16 @@ radial-gradient(60% 140% at 22% 110%,rgba(120,98,220,.38),transparent 70%),radia
 @media(max-width:899px){.site-footer .footer-in{padding-right:14px!important;padding-left:14px!important}.site-footer .foot-contact,.site-footer .copy,.site-footer .foot-social{padding-right:0!important}.site-footer .footer-links{justify-content:center}.site-footer .foot-contact{grid-template-columns:1fr 1fr}}
 .site-footer .foot-galaxy{display:none}
 </style>
+<style id="v64">
+.brand img{width:50px!important;height:50px!important;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s ease;transform-origin:center;will-change:transform}
+.brand{position:relative}
+.brand:hover img,.brand:focus-visible img{transform:scale(1.14) rotate(-2deg);filter:drop-shadow(0 0 10px rgba(217,179,86,.85)) drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.brand:hover .brand-name{color:var(--gold-2,#e9c872);transition:color .3s ease}
+.brand{overflow:visible}
+@media(min-width:900px){.brand img{width:62px!important;height:62px!important}.header-in{min-height:80px}}
+@media(max-width:899px){.header-in{min-height:68px}}
+.hero-actions{margin-bottom:0}
+</style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -743,9 +753,6 @@ radial-gradient(60% 140% at 22% 110%,rgba(120,98,220,.38),transparent 70%),radia
             <span data-t="cta_register">سجّل رقمك</span>
           </a>
           <a class="btn btn-ghost" href="#units"><span data-t="cta_browse">استعرض الشاليهات</span></a>
-        </div>
-        <div class="areas-line fade d4">
-          <span data-t="area_chip1">العين السخنة</span><span data-t="area_chip2">السويس</span><span data-t="area_chip3">القاهرة</span>
         </div>
       </div>
     </div>
