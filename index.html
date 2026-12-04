@@ -486,14 +486,14 @@ p{margin:0}
 @media(prefers-reduced-motion:reduce){.unit img,.unit:hover img{transition:none; transform:none}}
 
 /* ===== فريقنا ===== */
-.team{background:linear-gradient(180deg,#fff,#fbf8f2); padding-bottom:110px}
-.team-rail{direction:ltr; overflow:hidden; position:relative; padding:10px 0 6px; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);
+.team{background:linear-gradient(180deg,#fff,#fbf8f2); padding-bottom:40px}
+.team-rail{direction:ltr; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -ms-overflow-style:none; -webkit-overflow-scrolling:touch; position:relative; padding:10px 0 6px; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.team-track{display:flex; direction:ltr; width:max-content; gap:30px; align-items:flex-start; animation:teamScroll 42s linear infinite}
-.team-rail:hover .team-track{animation-play-state:paused}
+.team-track{display:flex; direction:ltr; width:max-content; gap:22px; align-items:flex-start}
+.team-rail::-webkit-scrollbar{display:none}
 @keyframes teamScroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
-.team-person{width:170px; text-align:center; direction:rtl}
+.team-person{width:150px; text-align:center; direction:rtl; flex:0 0 auto}
 .team-person .team-phone{display:block; font-size:13px; color:var(--ink); direction:ltr; unicode-bidi:plaintext; margin-top:6px; font-weight:700}
 .team-person .team-wa{display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:7px 14px; border-radius:999px; background:#25d366; color:#fff; font-size:12.5px; font-weight:700; text-decoration:none; box-shadow:0 8px 16px -10px rgba(37,211,102,.9)}
 .team-person .team-wa:hover{filter:brightness(1.05)}
@@ -504,7 +504,7 @@ p{margin:0}
   border:3px solid var(--gold); box-shadow:0 16px 32px -20px rgba(11,28,46,.6); background:var(--cream)}
 .team-person b{display:block; font-size:15px; color:var(--ink)}
 .team-person small{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
-@media (prefers-reduced-motion: reduce){ .team-track{animation:none; flex-wrap:wrap; justify-content:center} }
+@media (prefers-reduced-motion: reduce){ .team-track{flex-wrap:nowrap} }
 .team-person{animation:teamIn .65s cubic-bezier(.2,.7,.3,1) both; animation-delay:calc(var(--i,0) * 100ms)}
 @keyframes teamIn{from{opacity:0; transform:translateY(16px) scale(.96)} to{opacity:1; transform:none}}
 @media (prefers-reduced-motion: reduce){ .team-person{animation:none} }
@@ -548,14 +548,14 @@ p{margin:0}
         <h1 class="fade d2">العربي <span>للاستثمار العقاري</span></h1>
         <p class="hero-lead fade d3">
           إيجار شاليهات في القرى السياحية، وبيع وشراء وحدات في السخنة والسويس والقاهرة.
-          من أول المعاينة لحد التسليم، بتتعامل مع فريق واحد.
+          من أول المعاينة حتى التسليم، تتعامل مع فريق واحد.
         </p>
         <div class="hero-actions fade d4">
           <a class="btn btn-gold" href="/register/">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
             سجّل رقمك
           </a>
-          <a class="btn btn-ghost" href="#chalets">شوف الشاليهات</a>
+          <a class="btn btn-ghost" href="#chalets">استعرض الشاليهات</a>
         </div>
         <div class="areas-line fade d4">
           <span>العين السخنة</span><span>السويس</span><span>القاهرة</span>
@@ -575,19 +575,19 @@ p{margin:0}
 
         <div class="about-text reveal">
           <div class="eyebrow">من احنا</div>
-          <h2 data-t="about_h2">شركة بتشتغل على الأرض، مش بس على الورق</h2>
+          <h2 data-t="about_h2">شركة تعمل على أرض الواقع، لا على الورق فقط</h2>
           <div class="about-meta">
             <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg> تأسست عام 2009</span>
             <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg> مؤسس الشركة: أحمد العربي</span>
           </div>
           <p style="margin-top:14px" data-t="about_p1">
-            العربي للاستثمار العقاري شركة مصرية تأسست سنة 2009، وشغالة في التسويق العقاري والسياحي. بنأجر شاليهات في القرى
-            السياحية إيجار يومي وأسبوعي، وشهري حسب المتاح. وبنبيع ونشتري وحدات في العين السخنة والسويس
-            والقاهرة، وأغلب شغلنا في إعادة البيع.
+            العربي للاستثمار العقاري شركة مصرية تأسست سنة 2009، وشغالة في التسويق العقاري والسياحي. نؤجر شاليهات في القرى
+            السياحية إيجار يومي وأسبوعي، وشهريًا حسب المتاح. ونبيع ونشتري وحدات في العين السخنة والسويس
+            والقاهرة، ومعظم أعمالنا في إعادة البيع.
           </p>
           <p data-t="about_p2">
-            عملاؤنا بيجونا من جروبات ومجتمعات العقارات على فيسبوك ومن طلبات مباشرة. وبنمشي مع العميل
-            خطوة بخطوة، من أول سؤال عن الوحدة لحد التعاقد أو الاستلام.
+            يصل إلينا عملاؤنا من مجموعات ومجتمعات العقارات على فيسبوك ومن الطلبات المباشرة. ونسير مع العميل
+            خطوة بخطوة، من أول استفسار عن الوحدة حتى التعاقد أو الاستلام.
           </p>
           <ul class="about-points">
             <li>
@@ -613,7 +613,7 @@ p{margin:0}
           <div class="eyebrow">شاليهات للبيع</div>
           <h2 style="margin-bottom:6px">صور من وحداتنا</h2>
           <p style="color:var(--muted); font-size:14.5px; margin-bottom:18px">
-            للاستفسار عن أي وحدة، كلّمنا على واتساب.
+            للاستفسار عن أي وحدة، تواصل معنا على واتساب.
           </p>
 
           <div class="carousel" id="carousel" aria-roledescription="عرض صور" aria-label="صور شاليهات للبيع">
@@ -626,7 +626,7 @@ p{margin:0}
             </button>
           </div>
           <div class="c-dots" id="dots"></div>
-          <p class="gallery-note">الصور للعرض، وبتتحدّث باستمرار.</p>
+          <p class="gallery-note">الصور للعرض، ويتم تحديثها باستمرار.</p>
         </div>
 
       </div>
@@ -639,12 +639,12 @@ p{margin:0}
     <div class="wrap">
       <div class="section-head center reveal">
         <div class="eyebrow">شاليهات للبيع</div>
-        <h2>اختار القرية وشوف الشاليهات</h2>
-        <p>صور الوحدات المتاحة عندنا في كل قرية. من غير أسعار، وللاستفسار كلّمنا على واتساب.</p>
+        <h2>اختر القرية واستعرض الشاليهات</h2>
+        <p>صور الوحدات المتاحة في كل قرية. دون أسعار، وللاستفسار تواصل معنا على واتساب.</p>
       </div>
       <div class="chips" id="villageChips" role="tablist" aria-label="فلترة بالقرى"></div>
       <div class="units" id="unitsGrid"></div>
-      <p class="gallery-note" id="unitsEmpty" style="display:none">مفيش شاليهات مضافة في القرية دي لحد الآن.</p>
+      <p class="gallery-note" id="unitsEmpty" style="display:none">لا توجد شاليهات مضافة في هذه القرية حتى الآن.</p>
     </div>
   </section>
 
@@ -664,8 +664,8 @@ p{margin:0}
     <div class="wrap">
       <div class="section-head center reveal">
         <div class="eyebrow">خدماتنا</div>
-        <h2>بنشتغل في حاجتين: إنك تلاقي مكان، وإنك تبيع أو تشتري</h2>
-        <p>كل خدمة ليها فريقها وإجراءاتها، وكلها بنفس طريقة التعامل: واضحة من الأول.</p>
+        <h2>نعمل في مجالين: البحث عن مكان مناسب، والبيع أو الشراء</h2>
+        <p>لكل خدمة فريقها وإجراءاتها، وكلها تتبع أسلوبًا واحدًا: الوضوح من البداية.</p>
       </div>
       <div class="cards three">
         <article class="card reveal">
@@ -674,8 +674,8 @@ p{margin:0}
           </div>
           <h3 data-t="svc1_t">إيجار شاليهات في القرى السياحية</h3>
           <p data-t="svc1_p">
-            إيجار يومي وأسبوعي، وشهري على حسب المتاح. بنساعدك تختار القرية والشاليه المناسب لعدد الأفراد
-            والميزانية، وبنجهّز إجراءات تصريح دخول الضيوف قبل الميعاد.
+            إيجار يومي وأسبوعي، وشهري حسب المتاح. نساعدك في اختيار القرية والشاليه المناسب لعدد الأفراد
+            والميزانية، ونجهّز إجراءات تصريح دخول الضيوف قبل الموعد.
           </p>
         </article>
         <article class="card reveal" style="--d:100ms">
@@ -684,8 +684,8 @@ p{margin:0}
           </div>
           <h3 data-t="svc2_t">بيع وشراء وحدات</h3>
           <p data-t="svc2_p">
-            بيع وشراء شاليهات ووحدات في السخنة والسويس والقاهرة، وأغلب شغلنا في إعادة البيع.
-            بنعرض الوحدة بمواصفاتها، وبنمشي معاك في المعاينة والتفاوض لحد التعاقد.
+            بيع وشراء شاليهات ووحدات في السخنة والسويس والقاهرة، ومعظم أعمالنا في إعادة البيع.
+            نعرض الوحدة بمواصفاتها، ونرافقك في المعاينة والتفاوض حتى التعاقد.
           </p>
         </article>
         <article class="card reveal" style="--d:200ms">
@@ -694,8 +694,8 @@ p{margin:0}
           </div>
           <h3 data-t="svc3_t">تسويق عقاري</h3>
           <p data-t="svc3_p">
-            بنسوّق وحدات أصحابها ومشاريع المطورين على عملاء بيدوروا على شراء أو إيجار،
-            وبنعرض المشروع بمواصفاته وخطة السداد بتاعته.
+            نسوّق وحدات أصحابها ومشاريع المطورين إلى عملاء يبحثون عن الشراء أو الإيجار،
+            ونعرض المشروع بمواصفاته وخطة السداد.
           </p>
         </article>
       </div>
@@ -707,8 +707,8 @@ p{margin:0}
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow">سابقة الأعمال</div>
-        <h2 data-t="work_h2">المناطق اللي بنشتغل فيها</h2>
-        <p data-t="work_p">شغلنا متركّز في الساحل والمدن اللي حواليها، وده اللي بنعرفه كويس.</p>
+        <h2 data-t="work_h2">المناطق التي نعمل فيها</h2>
+        <p data-t="work_p">يتركّز عملنا في الساحل والمدن المحيطة، وهي المناطق التي نعرفها جيدًا.</p>
       </div>
       <div class="areas">
         <div class="area reveal">
@@ -721,7 +721,7 @@ p{margin:0}
         </div>
         <div class="area reveal" style="--d:160ms">
           <h3 data-t="area3_t">القاهرة</h3>
-          <p data-t="area3_p">بيع وشراء وحدات، وعرض وحدات على عملاء بيدوروا على سكن أو استثمار.</p>
+          <p data-t="area3_p">بيع وشراء وحدات، وعرض الوحدات على عملاء يبحثون عن سكن أو استثمار.</p>
         </div>
         <div class="area reveal" style="--d:240ms">
           <h3 data-t="area4_t">طريق السخنة والزعفرانة</h3>
@@ -729,7 +729,7 @@ p{margin:0}
         </div>
       </div>
       <p class="reveal" style="margin-top:18px; color:var(--muted); font-size:14px">
-        عندك سؤال عن شغلنا في منطقة معينة؟ <a href="#contact" style="color:var(--gold-3); font-weight:700">كلّمنا</a> وهنوضحلك بالتفصيل.
+        لديك سؤال عن عملنا في منطقة معينة؟ <a href="#contact" style="color:var(--gold-3); font-weight:700">تواصل معنا</a> وسنوضح لك بالتفصيل.
       </p>
     </div>
   </section>
@@ -754,28 +754,28 @@ p{margin:0}
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow">ليه تتعامل مع العربي</div>
-        <h2>أربع حاجات بتفرق في الآخر</h2>
+        <h2>أربعة عوامل تُحدث الفرق</h2>
       </div>
       <div class="cards two">
         <article class="card reveal">
           <span class="num">1</span>
           <h3>متابعة من أول لآخر</h3>
-          <p>بتتعامل مع نفس الفريق من أول سؤال عن الوحدة لحد التعاقد أو الاستلام، مش كل خطوة مع حد مختلف.</p>
+          <p>تتعامل مع الفريق نفسه من أول استفسار عن الوحدة حتى التعاقد أو الاستلام، لا كل خطوة مع شخص مختلف.</p>
         </article>
         <article class="card reveal" style="--d:90ms">
           <span class="num">2</span>
           <h3>معرفة بالمناطق</h3>
-          <p>بنشتغل في السخنة والسويس والقاهرة بشكل مستمر، وعارفين القرى والمناطق والأسعار المتداولة فيها.</p>
+          <p>نعمل في السخنة والسويس والقاهرة باستمرار، ونعرف القرى والمناطق والأسعار المتداولة فيها.</p>
         </article>
         <article class="card reveal" style="--d:180ms">
           <span class="num">3</span>
           <h3>إجراءات جاهزة</h3>
-          <p>أوراق الإيجار وتصريح دخول الضيوف بنخلصها قبل ميعاد الوصول، عشان مفيش مفاجآت يوم الرحلة.</p>
+          <p>أوراق الإيجار وتصريح دخول الضيوف ننجزها قبل موعد الوصول، حتى لا تكون هناك مفاجآت يوم الرحلة.</p>
         </article>
         <article class="card reveal" style="--d:270ms">
           <span class="num">4</span>
           <h3>وضوح في العرض</h3>
-          <p>بنقولك مواصفات الوحدة وسعرها قبل أي معاينة، عشان تعرف بالظبط بتشوف إيه قبل ما تتحرك.</p>
+          <p>نخبرك بمواصفات الوحدة وسعرها قبل أي معاينة، لتعرف تمامًا ما ستراه قبل أن تتحرك.</p>
         </article>
       </div>
     </div>
@@ -786,10 +786,10 @@ p{margin:0}
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow">مواعيد العمل</div>
-        <h2>إمتى تلاقينا</h2>
+        <h2>متى تجدنا</h2>
       </div>
       <div class="hours-card reveal">
-        <div class="hours-row"><b data-t="hours1_d">السبت – الخميس</b><span data-t="hours1_t">من 12 الظهر إلى 8 المساء</span></div>
+        <div class="hours-row"><b data-t="hours1_d">السبت – الخميس</b><span data-t="hours1_t">من 12 ظهرًا حتى 8 مساءً</span></div>
         <div class="hours-row"><b data-t="hours2_d">الجمعة</b><span class="off" data-t="hours2_t">أجازة</span></div>
         
       </div>
@@ -801,8 +801,8 @@ p{margin:0}
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow">تواصل</div>
-        <h2>كلّمنا في أي وقت</h2>
-        <p>ابعتلنا على واتساب أو اتصل بينا، وهنرد عليك في أقرب وقت.</p>
+        <h2>تواصل معنا في أي وقت</h2>
+        <p>راسلنا على واتساب أو اتصل بنا، وسنرد عليك في أقرب وقت.</p>
       </div>
       <div class="contact-grid">
         <a class="contact-card reveal" data-fill="whatsapp" href="#">
@@ -849,7 +849,7 @@ p{margin:0}
       <a href="#work">سابقة الأعمال</a>
       <a href="#contact">تواصل</a>
     </nav>
-    <div class="copy">© <span id="year">2026</span> العربي للتسويق العقاري. جميع الحقوق محفوظة.</div>
+    <div class="copy">© <span id="year">2026</span> العربي للاستثمار العقاري. جميع الحقوق محفوظة.</div>
   </div>
 </footer>
 
@@ -878,8 +878,8 @@ const CONTACT = {
   phone2:     "01015001100",   // رقم تاني
   facebook:   "",   // رابط صفحة الفيسبوك، مثال: "https://www.facebook.com/..."
   address:    "الملاحة الجديدة، السويس، شارع النصر للملابس",   // العنوان
-  hoursWeek:  "من 12 الظهر إلى 8 المساء",   // مواعيد السبت - الأربعاء
-  hoursFriday:"من 12 الظهر إلى 8 المساء",   // مواعيد الجمعة
+  hoursWeek:  "من 12 ظهرًا حتى 8 مساءً",   // مواعيد السبت - الأربعاء
+  hoursFriday:"من 12 ظهرًا حتى 8 مساءً",   // مواعيد الجمعة
   hoursNote:  "الجمعة أجازة"               // ملاحظة
 };
 
@@ -1339,6 +1339,42 @@ function flattenLocal(){
 })();
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- (هـ-4) سلايدر فريق المبيعات: حركة مستمرة + سحب بالإصبع ---------- */
+(function teamSlider(){
+  const rail = document.querySelector(".team-rail");
+  const track = document.getElementById("teamTrack");
+  if(!rail || !track) return;
+  let paused = false, resumeAt = 0, last = 0, acc = 0;
+  const SPEED = 32; // px per second
+  function half(){ return track.scrollWidth / 2; }
+  rail.addEventListener("pointerdown", function(){ paused = true; }, {passive:true});
+  rail.addEventListener("touchstart", function(){ paused = true; }, {passive:true});
+  function resume(){ resumeAt = performance.now() + 1800; paused = false; }
+  rail.addEventListener("pointerup", resume, {passive:true});
+  rail.addEventListener("pointercancel", resume, {passive:true});
+  rail.addEventListener("touchend", resume, {passive:true});
+  rail.addEventListener("mouseenter", function(){ paused = true; });
+  rail.addEventListener("mouseleave", resume);
+  rail.addEventListener("focusin", function(){ paused = true; });
+  function step(now){
+    if(!last) last = now;
+    const dt = Math.min(64, now - last); last = now;
+    const h = half();
+    if(h > 40 && !paused && now > resumeAt && !document.hidden){
+      acc += (SPEED * dt) / 1000;
+      if(acc >= 0.5){
+        const d = Math.floor(acc); acc -= d;
+        let x = rail.scrollLeft + d;
+        if(x >= h) x -= h;
+        rail.scrollLeft = x;
+      }
+    }
+    if(rail.scrollLeft >= h) rail.scrollLeft -= h;
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
 
 /* ---------- (هـ-3) إخفاء الأزرار العائمة فوق قسم الفريق ---------- */
 (function fabTeamGuard(){
